@@ -55,6 +55,8 @@ footer{padding:36px 0 60px;font-size:12px;letter-spacing:.12em;color:var(--mut);
 <p>멤버십 데이터에서 이탈이 언제, 어떤 신호와 함께 반복되는지 분석하고, 한정된 유지 자원을 어디에 먼저 쓸지 제안하는 프로젝트입니다.</p>
 <div class="meta"><div><b>PROJECT</b>Membership Churn</div><div><b>DATA</b>회원 8,000명</div><div><b>FORMAT</b>Motion · E-book · Report</div></div></div>
 
+<section style="padding-bottom:0"><figure style="margin:0"><img src="hero.png" alt="경과일 구간별 회원 분포와 이탈 비중을 점으로 나타낸 일러스트" style="width:100%;height:auto;display:block;border:1px solid var(--line)"><figcaption style="font-size:13px;color:var(--mut);margin-top:8px">생성형 AI(Claude)가 코드로 생성한 이미지. 점 하나는 회원 20명이며 빨간 점은 이탈 회원입니다.</figcaption></figure></section>
+
 <section id="works"><h2><em>01</em> SELECTED WORKS</h2>
 <div class="works">
 <div class="w"><small>VIDEO · INTERACTIVE</small><h3>멤버십 이탈 예측과 고객 유지 전략</h3><p>장면 단위로 구성한 모션 영상입니다. 이탈 시점, 신호, 선별, 실행 순서를 1분여로 보여줍니다.</p><button class="btn" data-open="indexMOTION.html" data-t="MOTION">PLAY PROJECT ↗</button></div>
@@ -72,11 +74,30 @@ footer{padding:36px 0 60px;font-size:12px;letter-spacing:.12em;color:var(--mut);
 <div class="c"><h4>01 · 시점</h4><p>마지막 주문 후 <b>30일이 지나면 이탈률 33.9%</b>로, 최근 주문 고객(7.7%)의 4.4배입니다.</p></div>
 <div class="c"><h4>02 · 불편</h4><p>배송 지연·반품·문의가 <b>4건 이상이면 이탈률 17.4%</b>로 오릅니다.</p></div>
 <div class="c"><h4>03 · 첫 서비스 경험</h4><p>배달·플레이를 하나도 안 쓰는 고객은 <b>19.6%</b>, 하나만 써도 <b>12.6%</b>입니다.</p></div></div>
+<figure style="margin:26px 0 0"><img src="graph.png" alt="이탈의 세 가지 신호: 시점, 불편, 첫 서비스 경험별 이탈률" style="width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff"><figcaption style="font-size:13px;color:var(--mut);margin-top:8px">구간별 이탈률(%). 빨간 막대가 가장 주의할 구간입니다.</figcaption></figure>
 <p class="note">이 수치는 관찰 데이터에서 확인한 연관이며 인과가 아닙니다. 특정 기업의 공식 통계로 읽어서는 안 됩니다.</p></section>
 
 <section id="note"><div class="pn"><div class="kick">PROJECT NOTE</div><h3>쿠폰은 마지막 카드입니다</h3>
 <ol><li>제때 보내는 알림</li><li>쌓인 불편과 서비스 문제의 해결</li><li>첫 서비스 이용 유도</li></ol>
 <p style="margin-top:18px">쿠폰 총액을 늘리지 않고, 기존 예산을 효과가 확인된 고객에게 옮깁니다. 이탈률이 가장 높은 유형에는 사람이 직접, 이탈자 수가 가장 많은 유형에는 자동 안내로 대응합니다.</p></div></section>
+<section id="check" style="margin-top:30px"><div class="kick">CHECKER</div><h3 style="font-size:clamp(22px,3vw,30px);margin:6px 0 10px;font-weight:900">우리 고객 신호 점검기</h3>
+<p style="margin:0 0 14px;color:var(--mut)">세 가지 신호를 고르면, 제공 데이터에서 같은 조건이던 회원이 실제로 얼마나 떠났는지 보여 줍니다. 계산한 예측이 아니라 관찰된 비율이며, 원인을 뜻하지 않습니다.</p>
+<div id="ck" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px">
+<label style="font-size:13px;font-weight:700">마지막 주문 후<select id="ckT" style="display:block;width:100%;margin-top:6px;padding:10px;font:inherit"><option value="0">0~1일</option><option value="1">2~7일</option><option value="2">8~14일</option><option value="3">15~30일</option><option value="4">30일 초과</option></select></label>
+<label style="font-size:13px;font-weight:700">불편 건수(지연+반품+문의)<select id="ckF" style="display:block;width:100%;margin-top:6px;padding:10px;font:inherit"><option value="0">0건</option><option value="1">1건</option><option value="2">2건</option><option value="3">3건</option><option value="4">4건 이상</option></select></label>
+<label style="font-size:13px;font-weight:700">첫 서비스 락인 점수<select id="ckL" style="display:block;width:100%;margin-top:6px;padding:10px;font:inherit"><option value="0">0점(배달·플레이 미이용)</option><option value="1">1점</option><option value="2">2점</option><option value="3">3점</option></select></label></div>
+<div id="ckO" style="background:#fff;border:1px solid var(--line);padding:20px"></div></section>
+<script>(function(){var C={"000":[32,1],"001":[125,7],"002":[83,5],"003":[21,1],"010":[64,7],"011":[190,15],"012":[153,7],"013":[33,1],"020":[72,8],"021":[179,20],"022":[142,9],"023":[40,1],"030":[52,8],"031":[110,7],"032":[106,3],"033":[27,2],"040":[65,14],"041":[170,18],"042":[139,7],"043":[39,1],"100":[77,7],"101":[233,20],"102":[207,3],"103":[53,4],"110":[120,13],"111":[336,24],"112":[307,14],"113":[63,4],"120":[142,15],"121":[366,31],"122":[282,13],"123":[64,2],"130":[77,12],"131":[240,24],"132":[190,16],"133":[47,1],"140":[126,35],"141":[312,53],"142":[237,20],"143":[62,4],"200":[38,11],"201":[95,13],"202":[83,6],"203":[21,0],"210":[48,11],"211":[154,14],"212":[117,6],"213":[31,1],"220":[51,11],"221":[130,17],"222":[98,8],"223":[19,0],"230":[36,12],"231":[79,10],"232":[69,3],"233":[12,0],"240":[37,15],"241":[129,22],"242":[78,15],"243":[29,2],"300":[28,8],"301":[75,16],"302":[53,2],"303":[17,0],"310":[43,9],"311":[102,12],"312":[78,10],"313":[17,1],"320":[32,8],"321":[80,13],"322":[66,10],"323":[18,4],"330":[18,3],"331":[58,9],"332":[52,7],"333":[8,0],"340":[25,8],"341":[66,28],"342":[58,12],"343":[12,3],"400":[12,5],"401":[38,8],"402":[28,4],"403":[15,5],"410":[14,8],"411":[41,12],"412":[29,8],"413":[11,3],"420":[11,5],"421":[33,11],"422":[17,6],"423":[9,2],"430":[9,2],"431":[19,10],"432":[15,4],"433":[1,0],"440":[10,7],"441":[25,13],"442":[16,7],"443":[4,1]};var $=function(i){return document.getElementById(i)};
+function run(){var k=$('ckT').value+$('ckF').value+$('ckL').value,c=C[k],o=$('ckO');
+if(!c||c[0]===0){o.innerHTML='<b>이 조합에 해당하는 회원이 데이터에 없습니다.</b>';return}
+var r=c[1]/c[0]*100,avg=11.5,w=Math.min(100,r/50*100);
+var msg=c[0]<30?'표본이 30명 미만이라 참고만 하세요.':(r>avg*1.5?'전체 평균(11.5%)보다 훨씬 높은 조합입니다. 알림·문제 해결·첫 체험 안내를 먼저 검토할 대상입니다.':(r>avg?'평균보다 높은 편입니다.':'평균 이하입니다. 쿠폰을 더 줄 이유가 크지 않은 조합입니다.'));
+o.innerHTML='<div style="font-size:13px;color:var(--mut)">같은 조건의 회원 '+c[0].toLocaleString()+'명 중 '+c[1]+'명 이탈</div><div style="font-size:42px;font-weight:900;color:'+(r>avg?'var(--red)':'var(--ink)')+'">'+r.toFixed(1)+'%</div><div style="height:10px;background:#e3e6eb;margin:10px 0"><div style="height:10px;width:'+w+'%;background:'+(r>avg?'var(--red)':'#8a94a3')+'"></div></div><div style="font-size:12px;color:var(--mut)">전체 평균 11.5% · 막대 끝은 50%</div><p style="margin:10px 0 0">'+msg+'</p>'}
+['ckT','ckF','ckL'].forEach(function(i){$(i).addEventListener('change',run)});run()})();</script>
+<section id="report" style="margin-top:30px"><div class="kick">REPORT</div><h3 style="font-size:clamp(22px,3vw,30px);margin:6px 0 10px;font-weight:900">분석 보고서 내려받기</h3>
+<p style="margin:0 0 14px;color:var(--mut)">e북과 같은 내용을 24쪽 보고서로 정리했습니다. 분석 대상은 과제로 제공된 쿠팡 멤버십 회원 데이터(8,000명)이며, 쿠팡과 무관한 학업 분석 자료입니다.</p>
+<a href="report.pdf" download style="display:inline-block;padding:11px 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;margin-right:8px">PDF 받기</a>
+<a href="report.docx" download style="display:inline-block;padding:11px 20px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700">Word(docx) 받기</a></section>
 <footer><span>DAEUN / MEMBERSHIP CHURN PROJECT</span><span>DATA · DESIGN · RETENTION</span></footer>
 </main>
 

@@ -33,7 +33,7 @@ button{font:inherit;color:inherit}
 #stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
 #scaler{position:absolute;left:50%;top:50%;width:0;height:0}
 #shifter{position:absolute;left:0;top:0;width:0;height:0}
-#book{position:absolute;perspective:2800px;transform-style:flat}
+#book{position:absolute;perspective:1900px;transform-style:flat}
 .board{position:absolute;top:-9px;height:calc(var(--H) + 18px);background:linear-gradient(160deg,#6e1a2c,#3a0b16);box-shadow:0 22px 44px rgba(58,11,22,.38),inset 0 0 0 1px rgba(255,255,255,.12);border-radius:6px;opacity:0}
 .board.bl{left:-9px;width:calc(var(--W) + 9px);border-radius:7px 0 0 7px}
 .board.br{left:var(--W);width:calc(var(--W) + 9px);border-radius:0 7px 7px 0}
@@ -237,6 +237,45 @@ sup.fr{font-family:var(--sans);font-size:9px;font-weight:800;color:#b4233f;verti
 .cv .cap2 span{font-size:12.5px;font-weight:600;color:#3a4552;word-break:keep-all}
 .cv .viz{display:block}
 .cv{padding-top:38px}.cv h1{margin-top:20px}.cv .rule{margin:16px 0 14px}.cv .viz{margin-bottom:20px}
+
+/* 종이 질감: 미세한 결과 섬유 */
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.5;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .38 0 0 0 0 .42 0 0 0 .32 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .42 0 0 0 0 .46 0 0 0 .22 -.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")}
+.page.cover::after{opacity:.3}
+.leaf .page::after{display:none}
+/* StPageFlip */
+#stage{overflow:auto;display:flex}
+#holder{position:relative;margin:auto;flex:none}
+.stf__parent{position:relative;display:block;box-sizing:border-box;transform:translateZ(0);-ms-touch-action:pan-y;touch-action:pan-y}
+.stf__wrapper{position:relative;width:100%;box-sizing:border-box}
+.stf__block{position:absolute;width:100%;height:100%;box-sizing:border-box;perspective:2400px}
+.stf__item{display:none;position:absolute;transform-style:preserve-3d}
+.stf__outerShadow,.stf__innerShadow,.stf__hardShadow,.stf__hardInnerShadow{position:absolute;left:0;top:0}
+.stfp{background:#fbfcfe;overflow:hidden}
+.stfp .sc{position:absolute;left:0;top:0;transform-origin:0 0}
+/* 검색 */
+#sp{position:fixed;top:50px;right:16px;width:350px;max-width:calc(100vw - 32px);max-height:min(70vh,560px);display:flex;flex-direction:column;background:#fff;border:1px solid #cfd5dd;border-radius:10px;box-shadow:0 14px 34px rgba(16,21,28,.22);z-index:60;font-family:var(--sans);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
+#sp.on{opacity:1;transform:none;pointer-events:auto}
+#sp .sh1{display:flex;gap:8px;align-items:center;padding:10px 10px 8px;border-bottom:1px solid #e3e6eb}
+#sq{flex:1;min-width:0;font:inherit;font-size:14px;border:1px solid #b9c0cb;border-radius:8px;padding:7px 10px;color:#12171d;background:#fff}
+#sq:focus{outline:2px solid #b4233f;outline-offset:-1px;border-color:#b4233f}
+#sx{font-size:12px;border:0;background:transparent;color:#5d6877;cursor:pointer;padding:6px}
+#sc{font-size:11.5px;color:#5d6877;padding:6px 12px;border-bottom:1px solid #eef0f3}
+#sr{overflow:auto;list-style:none}
+#sr li{padding:9px 12px;border-bottom:1px solid #eef0f3;cursor:pointer;font-size:12.6px;line-height:1.55;color:#26303d}
+#sr li:hover,#sr li.cur{background:#f1f3f6}
+#sr li b.pg{display:inline-block;min-width:34px;color:#b4233f;font-weight:800;font-size:11.5px}
+#sr li small{display:block;color:#8a94a3;font-size:10.8px}
+mark.hit{background:rgba(180,35,63,.2);color:inherit;border-radius:2px;padding:0 1px;box-shadow:0 0 0 1px rgba(180,35,63,.25)}
+
+/* 배경음 */
+.bg{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(31,58,95,.3);border-radius:8px;padding:0 10px 0 0;overflow:hidden}
+.bg .btn{border:0;border-radius:0;border-right:1px solid rgba(31,58,95,.2)}
+#bBgm[aria-pressed="true"]{background:#10151c;color:#fff}
+#bVol{width:84px;height:4px;accent-color:#b4233f;cursor:pointer}
+@media(max-width:820px){.top .bt{display:none}.top{justify-content:flex-end}.zg{display:none}#bVol{width:60px}}
+@media(max-width:560px){#bFs{display:none}.tools{gap:5px}.btn{padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -244,19 +283,17 @@ sup.fr{font-family:var(--sans);font-size:9px;font-weight:800;color:#b4233f;verti
   <header class="top">
     <div class="bt" id="bt"></div>
     <div class="tools">
+      <button class="btn" id="bSch" type="button" aria-label="검색 (/)">검색</button>
       <button class="btn" id="bToc" type="button">목차</button>
       <span class="zg"><button class="btn" id="bZo" type="button" aria-label="축소">−</button><button class="btn" id="bZr" type="button" aria-label="원래 크기">100%</button><button class="btn" id="bZi" type="button" aria-label="확대">+</button></span>
-      <button class="btn" id="bSnd" type="button" aria-pressed="true">소리 켬</button>
+      <span class="bg"><button class="btn" id="bBgm" type="button" aria-pressed="false" title="배경음 켜기/끄기 (M)">배경음 꺼짐</button><input id="bVol" type="range" min="0" max="100" value="35" aria-label="배경음 음량"></span>
+      <button class="btn" id="bSnd" type="button" aria-pressed="true">효과음 켬</button>
       <button class="btn" id="bFs" type="button">전체화면</button>
     </div>
   </header>
+  <div id="sp" role="search" aria-label="e북 검색"><div class="sh1"><input id="sq" type="search" placeholder="검색어 입력 후 Enter" autocomplete="off"><button id="sx" type="button">닫기</button></div><div id="sc"></div><ul id="sr"></ul></div>
   <main id="stage" aria-label="e북">
-    <div id="scaler"><div id="shifter"><div id="book">
-      <div class="board bl"></div><div class="board br"></div>
-      <div class="edge" id="eL"></div><div class="edge" id="eR"></div>
-      <div class="slot" id="sL"></div><div class="slot" id="sR"></div>
-      <div class="clip" id="cL"><div class="cast l"></div></div><div class="clip" id="cR"><div class="cast r"></div></div>
-    </div></div></div>
+    <div id="holder"></div>
     <div id="load">책을 펼치는 중입니다</div>
   </main>
   <footer class="bar">
@@ -267,6 +304,8 @@ sup.fr{font-family:var(--sans);font-size:9px;font-weight:800;color:#b4233f;verti
   </footer>
 </div>
 
+<script>!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).St={})}(this,(function(t){"use strict";class e{constructor(t,e){this.state={angle:0,area:[],position:{x:0,y:0},hardAngle:0,hardDrawingAngle:0},this.createdDensity=e,this.nowDrawingDensity=this.createdDensity,this.render=t}setDensity(t){this.createdDensity=t,this.nowDrawingDensity=t}setDrawingDensity(t){this.nowDrawingDensity=t}setPosition(t){this.state.position=t}setAngle(t){this.state.angle=t}setArea(t){this.state.area=t}setHardDrawingAngle(t){this.state.hardDrawingAngle=t}setHardAngle(t){this.state.hardAngle=t,this.state.hardDrawingAngle=t}setOrientation(t){this.orientation=t}getDrawingDensity(){return this.nowDrawingDensity}getDensity(){return this.createdDensity}getHardAngle(){return this.state.hardAngle}}class i extends e{constructor(t,e,i){super(t,i),this.image=null,this.isLoad=!1,this.loadingAngle=0,this.image=new Image,this.image.src=e}draw(t){const e=this.render.getContext(),i=this.render.convertToGlobal(this.state.position),s=this.render.getRect().pageWidth,n=this.render.getRect().height;e.save(),e.translate(i.x,i.y),e.beginPath();for(let t of this.state.area)null!==t&&(t=this.render.convertToGlobal(t),e.lineTo(t.x-i.x,t.y-i.y));e.rotate(this.state.angle),e.clip(),this.isLoad?e.drawImage(this.image,0,0,s,n):this.drawLoader(e,{x:0,y:0},s,n),e.restore()}simpleDraw(t){const e=this.render.getRect(),i=this.render.getContext(),s=e.pageWidth,n=e.height,h=1===t?e.left+e.pageWidth:e.left,r=e.top;this.isLoad?i.drawImage(this.image,h,r,s,n):this.drawLoader(i,{x:h,y:r},s,n)}drawLoader(t,e,i,s){t.beginPath(),t.strokeStyle="rgb(200, 200, 200)",t.fillStyle="rgb(255, 255, 255)",t.lineWidth=1,t.rect(e.x+1,e.y+1,i-1,s-1),t.stroke(),t.fill();const n={x:e.x+i/2,y:e.y+s/2};t.beginPath(),t.lineWidth=10,t.arc(n.x,n.y,20,this.loadingAngle,3*Math.PI/2+this.loadingAngle),t.stroke(),t.closePath(),this.loadingAngle+=.07,this.loadingAngle>=2*Math.PI&&(this.loadingAngle=0)}load(){this.isLoad||(this.image.onload=()=>{this.isLoad=!0})}newTemporaryCopy(){return this}getTemporaryCopy(){return this}hideTemporaryCopy(){}}class s{constructor(t,e){this.pages=[],this.currentPageIndex=0,this.currentSpreadIndex=0,this.landscapeSpread=[],this.portraitSpread=[],this.render=e,this.app=t,this.currentPageIndex=0,this.isShowCover=this.app.getSettings().showCover}destroy(){this.pages=[]}createSpread(){this.landscapeSpread=[],this.portraitSpread=[];for(let t=0;t<this.pages.length;t++)this.portraitSpread.push([t]);let t=0;this.isShowCover&&(this.pages[0].setDensity("hard"),this.landscapeSpread.push([t]),t++);for(let e=t;e<this.pages.length;e+=2)e<this.pages.length-1?this.landscapeSpread.push([e,e+1]):(this.landscapeSpread.push([e]),this.pages[e].setDensity("hard"))}getSpread(){return"landscape"===this.render.getOrientation()?this.landscapeSpread:this.portraitSpread}getSpreadIndexByPage(t){const e=this.getSpread();for(let i=0;i<e.length;i++)if(t===e[i][0]||t===e[i][1])return i;return null}getPageCount(){return this.pages.length}getPages(){return this.pages}getPage(t){if(t>=0&&t<this.pages.length)return this.pages[t];throw new Error("Invalid page number")}nextBy(t){const e=this.pages.indexOf(t);return e<this.pages.length-1?this.pages[e+1]:null}prevBy(t){const e=this.pages.indexOf(t);return e>0?this.pages[e-1]:null}getFlippingPage(t){const e=this.currentSpreadIndex;if("portrait"===this.render.getOrientation())return 0===t?this.pages[e].newTemporaryCopy():this.pages[e-1];{const i=0===t?this.getSpread()[e+1]:this.getSpread()[e-1];return 1===i.length||0===t?this.pages[i[0]]:this.pages[i[1]]}}getBottomPage(t){const e=this.currentSpreadIndex;if("portrait"===this.render.getOrientation())return 0===t?this.pages[e+1]:this.pages[e-1];{const i=0===t?this.getSpread()[e+1]:this.getSpread()[e-1];return 1===i.length?this.pages[i[0]]:0===t?this.pages[i[1]]:this.pages[i[0]]}}showNext(){this.currentSpreadIndex<this.getSpread().length&&(this.currentSpreadIndex++,this.showSpread())}showPrev(){this.currentSpreadIndex>0&&(this.currentSpreadIndex--,this.showSpread())}getCurrentPageIndex(){return this.currentPageIndex}show(t=null){if(null===t&&(t=this.currentPageIndex),t<0||t>=this.pages.length)return;const e=this.getSpreadIndexByPage(t);null!==e&&(this.currentSpreadIndex=e,this.showSpread())}getCurrentSpreadIndex(){return this.currentSpreadIndex}setCurrentSpreadIndex(t){if(!(t>=0&&t<this.getSpread().length))throw new Error("Invalid page");this.currentSpreadIndex=t}showSpread(){const t=this.getSpread()[this.currentSpreadIndex];2===t.length?(this.render.setLeftPage(this.pages[t[0]]),this.render.setRightPage(this.pages[t[1]])):"landscape"===this.render.getOrientation()&&t[0]===this.pages.length-1?(this.render.setLeftPage(this.pages[t[0]]),this.render.setRightPage(null)):(this.render.setLeftPage(null),this.render.setRightPage(this.pages[t[0]])),this.currentPageIndex=t[0],this.app.updatePageIndex(this.currentPageIndex)}}class n extends s{constructor(t,e,i){super(t,e),this.imagesHref=i}load(){for(const t of this.imagesHref){const e=new i(this.render,t,"soft");e.load(),this.pages.push(e)}this.createSpread()}}class h{static GetDistanceBetweenTwoPoint(t,e){return null===t||null===e?1/0:Math.sqrt(Math.pow(e.x-t.x,2)+Math.pow(e.y-t.y,2))}static GetSegmentLength(t){return h.GetDistanceBetweenTwoPoint(t[0],t[1])}static GetAngleBetweenTwoLine(t,e){const i=t[0].y-t[1].y,s=e[0].y-e[1].y,n=t[1].x-t[0].x,h=e[1].x-e[0].x;return Math.acos((i*s+n*h)/(Math.sqrt(i*i+n*n)*Math.sqrt(s*s+h*h)))}static PointInRect(t,e){return null===e?null:e.x>=t.left&&e.x<=t.width+t.left&&e.y>=t.top&&e.y<=t.top+t.height?e:null}static GetRotatedPoint(t,e,i){return{x:t.x*Math.cos(i)+t.y*Math.sin(i)+e.x,y:t.y*Math.cos(i)-t.x*Math.sin(i)+e.y}}static LimitPointToCircle(t,e,i){if(h.GetDistanceBetweenTwoPoint(t,i)<=e)return i;const s=t.x,n=t.y,r=i.x,o=i.y;let a=Math.sqrt(Math.pow(e,2)*Math.pow(s-r,2)/(Math.pow(s-r,2)+Math.pow(n-o,2)))+s;i.x<0&&(a*=-1);let g=(a-s)*(n-o)/(s-r)+n;return s-r+n===0&&(g=e),{x:a,y:g}}static GetIntersectBetweenTwoSegment(t,e,i){return h.PointInRect(t,h.GetIntersectBeetwenTwoLine(e,i))}static GetIntersectBeetwenTwoLine(t,e){const i=t[0].y-t[1].y,s=e[0].y-e[1].y,n=t[1].x-t[0].x,h=e[1].x-e[0].x,r=t[0].x*t[1].y-t[1].x*t[0].y,o=e[0].x*e[1].y-e[1].x*e[0].y,a=i*o-s*r,g=n*o-h*r,l=-(r*h-o*n)/(i*h-s*n),d=-(i*o-s*r)/(i*h-s*n);if(isFinite(l)&&isFinite(d))return{x:l,y:d};if(Math.abs(a-g)<.1)throw new Error("Segment included");return null}static GetCordsFromTwoPoint(t,e){const i=Math.abs(t.x-e.x),s=Math.abs(t.y-e.y),n=Math.max(i,s),h=[t];function r(t,e,i,s,n){return e>t?t+n*(i/s):e<t?t-n*(i/s):t}for(let o=1;o<=n;o+=1)h.push({x:r(t.x,e.x,i,n,o),y:r(t.y,e.y,s,n,o)});return h}}class r extends e{constructor(t,e,i){super(t,i),this.copiedElement=null,this.temporaryCopy=null,this.isLoad=!1,this.element=e,this.element.classList.add("stf__item"),this.element.classList.add("--"+i)}newTemporaryCopy(){return"hard"===this.nowDrawingDensity?this:(null===this.temporaryCopy&&(this.copiedElement=this.element.cloneNode(!0),this.element.parentElement.appendChild(this.copiedElement),this.temporaryCopy=new r(this.render,this.copiedElement,this.nowDrawingDensity)),this.getTemporaryCopy())}getTemporaryCopy(){return this.temporaryCopy}hideTemporaryCopy(){null!==this.temporaryCopy&&(this.copiedElement.remove(),this.copiedElement=null,this.temporaryCopy=null)}draw(t){const e=t||this.nowDrawingDensity,i=this.render.convertToGlobal(this.state.position),s=this.render.getRect().pageWidth,n=this.render.getRect().height;this.element.classList.remove("--simple");const h=`\n            display: block;\n            z-index: ${this.element.style.zIndex};\n            left: 0;\n            top: 0;\n            width: ${s}px;\n            height: ${n}px;\n        `;"hard"===e?this.drawHard(h):this.drawSoft(i,h)}drawHard(t=""){const e=this.render.getRect().left+this.render.getRect().width/2,i=this.state.hardDrawingAngle,s=t+"\n                backface-visibility: hidden;\n                -webkit-backface-visibility: hidden;\n                clip-path: none;\n                -webkit-clip-path: none;\n            "+(0===this.orientation?`transform-origin: ${this.render.getRect().pageWidth}px 0; \n                   transform: translate3d(0, 0, 0) rotateY(${i}deg);`:`transform-origin: 0 0; \n                   transform: translate3d(${e}px, 0, 0) rotateY(${i}deg);`);this.element.style.cssText=s}drawSoft(t,e=""){let i="polygon( ";for(const t of this.state.area)if(null!==t){let e=1===this.render.getDirection()?{x:-t.x+this.state.position.x,y:t.y-this.state.position.y}:{x:t.x-this.state.position.x,y:t.y-this.state.position.y};e=h.GetRotatedPoint(e,{x:0,y:0},this.state.angle),i+=e.x+"px "+e.y+"px, "}i=i.slice(0,-2),i+=")";const s=e+`transform-origin: 0 0; clip-path: ${i}; -webkit-clip-path: ${i};`+(this.render.isSafari()&&0===this.state.angle?`transform: translate(${t.x}px, ${t.y}px);`:`transform: translate3d(${t.x}px, ${t.y}px, 0) rotate(${this.state.angle}rad);`);this.element.style.cssText=s}simpleDraw(t){const e=this.render.getRect(),i=e.pageWidth,s=e.height,n=1===t?e.left+e.pageWidth:e.left,h=e.top;this.element.classList.add("--simple"),this.element.style.cssText=`\n            position: absolute; \n            display: block; \n            height: ${s}px; \n            left: ${n}px; \n            top: ${h}px; \n            width: ${i}px; \n            z-index: ${this.render.getSettings().startZIndex+1};`}getElement(){return this.element}load(){this.isLoad=!0}setOrientation(t){super.setOrientation(t),this.element.classList.remove("--left","--right"),this.element.classList.add(1===t?"--right":"--left")}setDrawingDensity(t){this.element.classList.remove("--soft","--hard"),this.element.classList.add("--"+t),super.setDrawingDensity(t)}}class o extends s{constructor(t,e,i,s){super(t,e),this.element=i,this.pagesElement=s}load(){for(const t of this.pagesElement){const e=new r(this.render,t,"hard"===t.dataset.density?"hard":"soft");e.load(),this.pages.push(e)}this.createSpread()}}class a{constructor(t,e,i,s){this.direction=t,this.corner=e,this.topIntersectPoint=null,this.sideIntersectPoint=null,this.bottomIntersectPoint=null,this.pageWidth=parseInt(i,10),this.pageHeight=parseInt(s,10)}calc(t){try{return this.position=this.calcAngleAndPosition(t),this.calculateIntersectPoint(this.position),!0}catch(t){return!1}}getFlippingClipArea(){const t=[];let e=!1;return t.push(this.rect.topLeft),t.push(this.topIntersectPoint),null===this.sideIntersectPoint?e=!0:(t.push(this.sideIntersectPoint),null===this.bottomIntersectPoint&&(e=!1)),t.push(this.bottomIntersectPoint),(e||"bottom"===this.corner)&&t.push(this.rect.bottomLeft),t}getBottomClipArea(){const t=[];return t.push(this.topIntersectPoint),"top"===this.corner?t.push({x:this.pageWidth,y:0}):(null!==this.topIntersectPoint&&t.push({x:this.pageWidth,y:0}),t.push({x:this.pageWidth,y:this.pageHeight})),null!==this.sideIntersectPoint?h.GetDistanceBetweenTwoPoint(this.sideIntersectPoint,this.topIntersectPoint)>=10&&t.push(this.sideIntersectPoint):"top"===this.corner&&t.push({x:this.pageWidth,y:this.pageHeight}),t.push(this.bottomIntersectPoint),t.push(this.topIntersectPoint),t}getAngle(){return 0===this.direction?-this.angle:this.angle}getRect(){return this.rect}getPosition(){return this.position}getActiveCorner(){return 0===this.direction?this.rect.topLeft:this.rect.topRight}getDirection(){return this.direction}getFlippingProgress(){return Math.abs((this.position.x-this.pageWidth)/(2*this.pageWidth)*100)}getCorner(){return this.corner}getBottomPagePosition(){return 1===this.direction?{x:this.pageWidth,y:0}:{x:0,y:0}}getShadowStartPoint(){return"top"===this.corner?this.topIntersectPoint:null!==this.sideIntersectPoint?this.sideIntersectPoint:this.topIntersectPoint}getShadowAngle(){const t=h.GetAngleBetweenTwoLine(this.getSegmentToShadowLine(),[{x:0,y:0},{x:this.pageWidth,y:0}]);return 0===this.direction?t:Math.PI-t}calcAngleAndPosition(t){let e=t;if(this.updateAngleAndGeometry(e),e="top"===this.corner?this.checkPositionAtCenterLine(e,{x:0,y:0},{x:0,y:this.pageHeight}):this.checkPositionAtCenterLine(e,{x:0,y:this.pageHeight},{x:0,y:0}),Math.abs(e.x-this.pageWidth)<1&&Math.abs(e.y)<1)throw new Error("Point is too small");return e}updateAngleAndGeometry(t){this.angle=this.calculateAngle(t),this.rect=this.getPageRect(t)}calculateAngle(t){const e=this.pageWidth-t.x+1,i="bottom"===this.corner?this.pageHeight-t.y:t.y;let s=2*Math.acos(e/Math.sqrt(i*i+e*e));i<0&&(s=-s);const n=Math.PI-s;if(!isFinite(s)||n>=0&&n<.003)throw new Error("The G point is too small");return"bottom"===this.corner&&(s=-s),s}getPageRect(t){return"top"===this.corner?this.getRectFromBasePoint([{x:0,y:0},{x:this.pageWidth,y:0},{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}],t):this.getRectFromBasePoint([{x:0,y:-this.pageHeight},{x:this.pageWidth,y:-this.pageHeight},{x:0,y:0},{x:this.pageWidth,y:0}],t)}getRectFromBasePoint(t,e){return{topLeft:this.getRotatedPoint(t[0],e),topRight:this.getRotatedPoint(t[1],e),bottomLeft:this.getRotatedPoint(t[2],e),bottomRight:this.getRotatedPoint(t[3],e)}}getRotatedPoint(t,e){return{x:t.x*Math.cos(this.angle)+t.y*Math.sin(this.angle)+e.x,y:t.y*Math.cos(this.angle)-t.x*Math.sin(this.angle)+e.y}}calculateIntersectPoint(t){const e={left:-1,top:-1,width:this.pageWidth+2,height:this.pageHeight+2};"top"===this.corner?(this.topIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.topRight],[{x:0,y:0},{x:this.pageWidth,y:0}]),this.sideIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.bottomLeft],[{x:this.pageWidth,y:0},{x:this.pageWidth,y:this.pageHeight}]),this.bottomIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.bottomLeft,this.rect.bottomRight],[{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}])):(this.topIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.topLeft,this.rect.topRight],[{x:0,y:0},{x:this.pageWidth,y:0}]),this.sideIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.topLeft],[{x:this.pageWidth,y:0},{x:this.pageWidth,y:this.pageHeight}]),this.bottomIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.bottomLeft,this.rect.bottomRight],[{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}]))}checkPositionAtCenterLine(t,e,i){let s=t;const n=h.LimitPointToCircle(e,this.pageWidth,s);s!==n&&(s=n,this.updateAngleAndGeometry(s));const r=Math.sqrt(Math.pow(this.pageWidth,2)+Math.pow(this.pageHeight,2));let o=this.rect.bottomRight,a=this.rect.topLeft;if("bottom"===this.corner&&(o=this.rect.topRight,a=this.rect.bottomLeft),o.x<=0){const t=h.LimitPointToCircle(i,r,a);t!==s&&(s=t,this.updateAngleAndGeometry(s))}return s}getSegmentToShadowLine(){const t=this.getShadowStartPoint();return[t,t!==this.sideIntersectPoint&&null!==this.sideIntersectPoint?this.sideIntersectPoint:this.bottomIntersectPoint]}}class g{constructor(t,e){this.flippingPage=null,this.bottomPage=null,this.calc=null,this.state="read",this.render=t,this.app=e}fold(t){this.setState("user_fold"),null===this.calc&&this.start(t),this.do(this.render.convertToPage(t))}flip(t){if(this.app.getSettings().disableFlipByClick&&!this.isPointOnCorners(t))return;if(null!==this.calc&&this.render.finishAnimation(),!this.start(t))return;const e=this.getBoundsRect();this.setState("flipping");const i=e.height/10,s="bottom"===this.calc.getCorner()?e.height-i:i,n="bottom"===this.calc.getCorner()?e.height:0;this.calc.calc({x:e.pageWidth-i,y:s}),this.animateFlippingTo({x:e.pageWidth-i,y:s},{x:-e.pageWidth,y:n},!0)}start(t){this.reset();const e=this.render.convertToBook(t),i=this.getBoundsRect(),s=this.getDirectionByPoint(e),n=e.y>=i.height/2?"bottom":"top";if(!this.checkDirection(s))return!1;try{if(this.flippingPage=this.app.getPageCollection().getFlippingPage(s),this.bottomPage=this.app.getPageCollection().getBottomPage(s),"landscape"===this.render.getOrientation())if(1===s){const t=this.app.getPageCollection().nextBy(this.flippingPage);null!==t&&this.flippingPage.getDensity()!==t.getDensity()&&(this.flippingPage.setDrawingDensity("hard"),t.setDrawingDensity("hard"))}else{const t=this.app.getPageCollection().prevBy(this.flippingPage);null!==t&&this.flippingPage.getDensity()!==t.getDensity()&&(this.flippingPage.setDrawingDensity("hard"),t.setDrawingDensity("hard"))}return this.render.setDirection(s),this.calc=new a(s,n,i.pageWidth.toString(10),i.height.toString(10)),!0}catch(t){return!1}}do(t){if(null!==this.calc&&this.calc.calc(t)){const t=this.calc.getFlippingProgress();this.bottomPage.setArea(this.calc.getBottomClipArea()),this.bottomPage.setPosition(this.calc.getBottomPagePosition()),this.bottomPage.setAngle(0),this.bottomPage.setHardAngle(0),this.flippingPage.setArea(this.calc.getFlippingClipArea()),this.flippingPage.setPosition(this.calc.getActiveCorner()),this.flippingPage.setAngle(this.calc.getAngle()),0===this.calc.getDirection()?this.flippingPage.setHardAngle(90*(200-2*t)/100):this.flippingPage.setHardAngle(-90*(200-2*t)/100),this.render.setPageRect(this.calc.getRect()),this.render.setBottomPage(this.bottomPage),this.render.setFlippingPage(this.flippingPage),this.render.setShadowData(this.calc.getShadowStartPoint(),this.calc.getShadowAngle(),t,this.calc.getDirection())}}flipToPage(t,e){const i=this.app.getPageCollection().getCurrentSpreadIndex(),s=this.app.getPageCollection().getSpreadIndexByPage(t);try{s>i&&(this.app.getPageCollection().setCurrentSpreadIndex(s-1),this.flipNext(e)),s<i&&(this.app.getPageCollection().setCurrentSpreadIndex(s+1),this.flipPrev(e))}catch(t){}}flipNext(t){this.flip({x:this.render.getRect().left+2*this.render.getRect().pageWidth-10,y:"top"===t?1:this.render.getRect().height-2})}flipPrev(t){this.flip({x:10,y:"top"===t?1:this.render.getRect().height-2})}stopMove(){if(null===this.calc)return;const t=this.calc.getPosition(),e=this.getBoundsRect(),i="bottom"===this.calc.getCorner()?e.height:0;t.x<=0?this.animateFlippingTo(t,{x:-e.pageWidth,y:i},!0):this.animateFlippingTo(t,{x:e.pageWidth,y:i},!1)}showCorner(t){if(!this.checkState("read","fold_corner"))return;const e=this.getBoundsRect(),i=e.pageWidth;if(this.isPointOnCorners(t))if(null===this.calc){if(!this.start(t))return;this.setState("fold_corner"),this.calc.calc({x:i-1,y:1});const s=17,n="bottom"===this.calc.getCorner()?e.height-1:1,h="bottom"===this.calc.getCorner()?e.height-s:s;this.animateFlippingTo({x:i-1,y:n},{x:i-s,y:h},!1,!1)}else this.do(this.render.convertToPage(t));else this.setState("read"),this.render.finishAnimation(),this.stopMove()}animateFlippingTo(t,e,i,s=!0){const n=h.GetCordsFromTwoPoint(t,e),r=[];for(const t of n)r.push(()=>this.do(t));const o=this.getAnimationDuration(n.length);this.render.startAnimation(r,o,()=>{this.calc&&(i&&(1===this.calc.getDirection()?this.app.turnToPrevPage():this.app.turnToNextPage()),s&&(this.render.setBottomPage(null),this.render.setFlippingPage(null),this.render.clearShadow(),this.setState("read"),this.reset()))})}getCalculation(){return this.calc}getState(){return this.state}setState(t){this.state!==t&&(this.app.updateState(t),this.state=t)}getDirectionByPoint(t){const e=this.getBoundsRect();if("portrait"===this.render.getOrientation()){if(t.x-e.pageWidth<=e.width/5)return 1}else if(t.x<e.width/2)return 1;return 0}getAnimationDuration(t){const e=this.app.getSettings().flippingTime;return t>=1e3?e:t/1e3*e}checkDirection(t){return 0===t?this.app.getCurrentPageIndex()<this.app.getPageCount()-1:this.app.getCurrentPageIndex()>=1}reset(){this.calc=null,this.flippingPage=null,this.bottomPage=null}getBoundsRect(){return this.render.getRect()}checkState(...t){for(const e of t)if(this.state===e)return!0;return!1}isPointOnCorners(t){const e=this.getBoundsRect(),i=e.pageWidth,s=Math.sqrt(Math.pow(i,2)+Math.pow(e.height,2))/11,n=this.render.convertToBook(t);return n.x>0&&n.y>0&&n.x<e.width&&n.y<e.height&&(n.x<s||n.x>e.width-s)&&(n.y<s||n.y>e.height-s)}}class l{constructor(t,e){this.leftPage=null,this.rightPage=null,this.flippingPage=null,this.bottomPage=null,this.direction=null,this.orientation=null,this.shadow=null,this.animation=null,this.pageRect=null,this.boundsRect=null,this.timer=0,this.safari=!1,this.setting=e,this.app=t;const i=new RegExp("Version\\/[\\d\\.]+.*Safari/");this.safari=null!==i.exec(window.navigator.userAgent)}render(t){if(null!==this.animation){const e=Math.round((t-this.animation.startedAt)/this.animation.durationFrame);e<this.animation.frames.length?this.animation.frames[e]():(this.animation.onAnimateEnd(),this.animation=null)}this.timer=t,this.drawFrame()}start(){this.update();const t=e=>{this.render(e),requestAnimationFrame(t)};requestAnimationFrame(t)}startAnimation(t,e,i){this.finishAnimation(),this.animation={frames:t,duration:e,durationFrame:e/t.length,onAnimateEnd:i,startedAt:this.timer}}finishAnimation(){null!==this.animation&&(this.animation.frames[this.animation.frames.length-1](),null!==this.animation.onAnimateEnd&&this.animation.onAnimateEnd()),this.animation=null}update(){this.boundsRect=null;const t=this.calculateBoundsRect();this.orientation!==t&&(this.orientation=t,this.app.updateOrientation(t))}calculateBoundsRect(){let t="landscape";const e=this.getBlockWidth(),i=e/2,s=this.getBlockHeight()/2,n=this.setting.width/this.setting.height;let h=this.setting.width,r=this.setting.height,o=i-h;return"stretch"===this.setting.size?(e<2*this.setting.minWidth&&this.app.getSettings().usePortrait&&(t="portrait"),h="portrait"===t?this.getBlockWidth():this.getBlockWidth()/2,h>this.setting.maxWidth&&(h=this.setting.maxWidth),r=h/n,r>this.getBlockHeight()&&(r=this.getBlockHeight(),h=r*n),o="portrait"===t?i-h/2-h:i-h):e<2*h&&this.app.getSettings().usePortrait&&(t="portrait",o=i-h/2-h),this.boundsRect={left:o,top:s-r/2,width:2*h,height:r,pageWidth:h},t}setShadowData(t,e,i,s){if(!this.app.getSettings().drawShadow)return;const n=100*this.getSettings().maxShadowOpacity;this.shadow={pos:t,angle:e,width:3*this.getRect().pageWidth/4*i/100,opacity:(100-i)*n/100/100,direction:s,progress:2*i}}clearShadow(){this.shadow=null}getBlockWidth(){return this.app.getUI().getDistElement().offsetWidth}getBlockHeight(){return this.app.getUI().getDistElement().offsetHeight}getDirection(){return this.direction}getRect(){return null===this.boundsRect&&this.calculateBoundsRect(),this.boundsRect}getSettings(){return this.app.getSettings()}getOrientation(){return this.orientation}setPageRect(t){this.pageRect=t}setDirection(t){this.direction=t}setRightPage(t){null!==t&&t.setOrientation(1),this.rightPage=t}setLeftPage(t){null!==t&&t.setOrientation(0),this.leftPage=t}setBottomPage(t){null!==t&&t.setOrientation(1===this.direction?0:1),this.bottomPage=t}setFlippingPage(t){null!==t&&t.setOrientation(0===this.direction&&"portrait"!==this.orientation?0:1),this.flippingPage=t}convertToBook(t){const e=this.getRect();return{x:t.x-e.left,y:t.y-e.top}}isSafari(){return this.safari}convertToPage(t,e){e||(e=this.direction);const i=this.getRect();return{x:0===e?t.x-i.left-i.width/2:i.width/2-t.x+i.left,y:t.y-i.top}}convertToGlobal(t,e){if(e||(e=this.direction),null==t)return null;const i=this.getRect();return{x:0===e?t.x+i.left+i.width/2:i.width/2-t.x+i.left,y:t.y+i.top}}convertRectToGlobal(t,e){return e||(e=this.direction),{topLeft:this.convertToGlobal(t.topLeft,e),topRight:this.convertToGlobal(t.topRight,e),bottomLeft:this.convertToGlobal(t.bottomLeft,e),bottomRight:this.convertToGlobal(t.bottomRight,e)}}}class d extends l{constructor(t,e,i){super(t,e),this.canvas=i,this.ctx=i.getContext("2d")}getContext(){return this.ctx}reload(){}drawFrame(){this.clear(),"portrait"!==this.orientation&&null!=this.leftPage&&this.leftPage.simpleDraw(0),null!=this.rightPage&&this.rightPage.simpleDraw(1),null!=this.bottomPage&&this.bottomPage.draw(),this.drawBookShadow(),null!=this.flippingPage&&this.flippingPage.draw(),null!=this.shadow&&(this.drawOuterShadow(),this.drawInnerShadow());const t=this.getRect();"portrait"===this.orientation&&(this.ctx.beginPath(),this.ctx.rect(t.left+t.pageWidth,t.top,t.width,t.height),this.ctx.clip())}drawBookShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath();const e=t.width/20;this.ctx.rect(t.left,t.top,t.width,t.height);const i={x:t.left+t.width/2-e/2,y:0};this.ctx.translate(i.x,i.y);const s=this.ctx.createLinearGradient(0,0,e,0);s.addColorStop(0,"rgba(0, 0, 0, 0)"),s.addColorStop(.4,"rgba(0, 0, 0, 0.2)"),s.addColorStop(.49,"rgba(0, 0, 0, 0.1)"),s.addColorStop(.5,"rgba(0, 0, 0, 0.5)"),s.addColorStop(.51,"rgba(0, 0, 0, 0.4)"),s.addColorStop(1,"rgba(0, 0, 0, 0)"),this.ctx.clip(),this.ctx.fillStyle=s,this.ctx.fillRect(0,0,e,2*t.height),this.ctx.restore()}drawOuterShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath(),this.ctx.rect(t.left,t.top,t.width,t.height);const e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y});this.ctx.translate(e.x,e.y),this.ctx.rotate(Math.PI+this.shadow.angle+Math.PI/2);const i=this.ctx.createLinearGradient(0,0,this.shadow.width,0);0===this.shadow.direction?(this.ctx.translate(0,-100),i.addColorStop(0,"rgba(0, 0, 0, "+this.shadow.opacity+")"),i.addColorStop(1,"rgba(0, 0, 0, 0)")):(this.ctx.translate(-this.shadow.width,-100),i.addColorStop(0,"rgba(0, 0, 0, 0)"),i.addColorStop(1,"rgba(0, 0, 0, "+this.shadow.opacity+")")),this.ctx.clip(),this.ctx.fillStyle=i,this.ctx.fillRect(0,0,this.shadow.width,2*t.height),this.ctx.restore()}drawInnerShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath();const e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y}),i=this.convertRectToGlobal(this.pageRect);this.ctx.moveTo(i.topLeft.x,i.topLeft.y),this.ctx.lineTo(i.topRight.x,i.topRight.y),this.ctx.lineTo(i.bottomRight.x,i.bottomRight.y),this.ctx.lineTo(i.bottomLeft.x,i.bottomLeft.y),this.ctx.translate(e.x,e.y),this.ctx.rotate(Math.PI+this.shadow.angle+Math.PI/2);const s=3*this.shadow.width/4,n=this.ctx.createLinearGradient(0,0,s,0);0===this.shadow.direction?(this.ctx.translate(-s,-100),n.addColorStop(1,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(.9,"rgba(0, 0, 0, 0.05)"),n.addColorStop(.7,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(0,"rgba(0, 0, 0, 0)")):(this.ctx.translate(0,-100),n.addColorStop(0,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(.1,"rgba(0, 0, 0, 0.05)"),n.addColorStop(.3,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(1,"rgba(0, 0, 0, 0)")),this.ctx.clip(),this.ctx.fillStyle=n,this.ctx.fillRect(0,0,s,2*t.height),this.ctx.restore()}clear(){this.ctx.fillStyle="white",this.ctx.fillRect(0,0,this.canvas.width,this.canvas.height)}}class p{constructor(t,e,i){this.touchPoint=null,this.swipeTimeout=250,this.onResize=()=>{this.update()},this.onMouseDown=t=>{if(this.checkTarget(t.target)){const e=this.getMousePos(t.clientX,t.clientY);this.app.startUserTouch(e),t.preventDefault()}},this.onTouchStart=t=>{if(this.checkTarget(t.target)&&t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);this.touchPoint={point:i,time:Date.now()},setTimeout(()=>{null!==this.touchPoint&&this.app.startUserTouch(i)},this.swipeTimeout),this.app.getSettings().mobileScrollSupport||t.preventDefault()}},this.onMouseUp=t=>{const e=this.getMousePos(t.clientX,t.clientY);this.app.userStop(e)},this.onMouseMove=t=>{const e=this.getMousePos(t.clientX,t.clientY);this.app.userMove(e,!1)},this.onTouchMove=t=>{if(t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);this.app.getSettings().mobileScrollSupport?(null!==this.touchPoint&&(Math.abs(this.touchPoint.point.x-i.x)>10||"read"!==this.app.getState())&&t.cancelable&&this.app.userMove(i,!0),"read"!==this.app.getState()&&t.preventDefault()):this.app.userMove(i,!0)}},this.onTouchEnd=t=>{if(t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);let s=!1;if(null!==this.touchPoint){const t=i.x-this.touchPoint.point.x,e=Math.abs(i.y-this.touchPoint.point.y);Math.abs(t)>this.swipeDistance&&e<2*this.swipeDistance&&Date.now()-this.touchPoint.time<this.swipeTimeout&&(t>0?this.app.flipPrev(this.touchPoint.point.y<this.app.getRender().getRect().height/2?"top":"bottom"):this.app.flipNext(this.touchPoint.point.y<this.app.getRender().getRect().height/2?"top":"bottom"),s=!0),this.touchPoint=null}this.app.userStop(i,s)}},this.parentElement=t,t.classList.add("stf__parent"),t.insertAdjacentHTML("afterbegin",'<div class="stf__wrapper"></div>'),this.wrapper=t.querySelector(".stf__wrapper"),this.app=e;const s=this.app.getSettings().usePortrait?1:2;t.style.minWidth=i.minWidth*s+"px",t.style.minHeight=i.minHeight+"px","fixed"===i.size&&(t.style.minWidth=i.width*s+"px",t.style.minHeight=i.height+"px"),i.autoSize&&(t.style.width="100%",t.style.maxWidth=2*i.maxWidth+"px"),t.style.display="block",window.addEventListener("resize",this.onResize,!1),this.swipeDistance=i.swipeDistance}destroy(){this.app.getSettings().useMouseEvents&&this.removeHandlers(),this.distElement.remove(),this.wrapper.remove()}getDistElement(){return this.distElement}getWrapper(){return this.wrapper}setOrientationStyle(t){this.wrapper.classList.remove("--portrait","--landscape"),"portrait"===t?(this.app.getSettings().autoSize&&(this.wrapper.style.paddingBottom=this.app.getSettings().height/this.app.getSettings().width*100+"%"),this.wrapper.classList.add("--portrait")):(this.app.getSettings().autoSize&&(this.wrapper.style.paddingBottom=this.app.getSettings().height/(2*this.app.getSettings().width)*100+"%"),this.wrapper.classList.add("--landscape")),this.update()}removeHandlers(){window.removeEventListener("resize",this.onResize),this.distElement.removeEventListener("mousedown",this.onMouseDown),this.distElement.removeEventListener("touchstart",this.onTouchStart),window.removeEventListener("mousemove",this.onMouseMove),window.removeEventListener("touchmove",this.onTouchMove),window.removeEventListener("mouseup",this.onMouseUp),window.removeEventListener("touchend",this.onTouchEnd)}setHandlers(){window.addEventListener("resize",this.onResize,!1),this.app.getSettings().useMouseEvents&&(this.distElement.addEventListener("mousedown",this.onMouseDown),this.distElement.addEventListener("touchstart",this.onTouchStart),window.addEventListener("mousemove",this.onMouseMove),window.addEventListener("touchmove",this.onTouchMove,{passive:!this.app.getSettings().mobileScrollSupport}),window.addEventListener("mouseup",this.onMouseUp),window.addEventListener("touchend",this.onTouchEnd))}getMousePos(t,e){const i=this.distElement.getBoundingClientRect();return{x:t-i.left,y:e-i.top}}checkTarget(t){return!this.app.getSettings().clickEventForward||!["a","button"].includes(t.tagName.toLowerCase())}}class c extends p{constructor(t,e,i,s){super(t,e,i),this.wrapper.insertAdjacentHTML("afterbegin",'<div class="stf__block"></div>'),this.distElement=t.querySelector(".stf__block"),this.items=s;for(const t of s)this.distElement.appendChild(t);this.setHandlers()}clear(){for(const t of this.items)this.parentElement.appendChild(t)}updateItems(t){this.removeHandlers(),this.distElement.innerHTML="";for(const e of t)this.distElement.appendChild(e);this.items=t,this.setHandlers()}update(){this.app.getRender().update()}}class u extends p{constructor(t,e,i){super(t,e,i),this.wrapper.innerHTML='<canvas class="stf__canvas"></canvas>',this.canvas=t.querySelectorAll("canvas")[0],this.distElement=this.canvas,this.resizeCanvas(),this.setHandlers()}resizeCanvas(){const t=getComputedStyle(this.canvas),e=parseInt(t.getPropertyValue("width"),10),i=parseInt(t.getPropertyValue("height"),10);this.canvas.width=e,this.canvas.height=i}getCanvas(){return this.canvas}update(){this.resizeCanvas(),this.app.getRender().update()}}class w extends l{constructor(t,e,i){super(t,e),this.outerShadow=null,this.innerShadow=null,this.hardShadow=null,this.hardInnerShadow=null,this.element=i,this.createShadows()}createShadows(){this.element.insertAdjacentHTML("beforeend",'<div class="stf__outerShadow"></div>\n             <div class="stf__innerShadow"></div>\n             <div class="stf__hardShadow"></div>\n             <div class="stf__hardInnerShadow"></div>'),this.outerShadow=this.element.querySelector(".stf__outerShadow"),this.innerShadow=this.element.querySelector(".stf__innerShadow"),this.hardShadow=this.element.querySelector(".stf__hardShadow"),this.hardInnerShadow=this.element.querySelector(".stf__hardInnerShadow")}clearShadow(){super.clearShadow(),this.outerShadow.style.cssText="display: none",this.innerShadow.style.cssText="display: none",this.hardShadow.style.cssText="display: none",this.hardInnerShadow.style.cssText="display: none"}reload(){this.element.querySelector(".stf__outerShadow")||this.createShadows()}drawHardInnerShadow(){const t=this.getRect(),e=this.shadow.progress>100?200-this.shadow.progress:this.shadow.progress;let i=(100-e)*(2.5*t.pageWidth)/100+20;i>t.pageWidth&&(i=t.pageWidth);let s=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+5).toString(10)};\n            width: ${i}px;\n            height: ${t.height}px;\n            background: linear-gradient(to right,\n                rgba(0, 0, 0, ${this.shadow.opacity*e/100}) 5%,\n                rgba(0, 0, 0, 0) 100%);\n            left: ${t.left+t.width/2}px;\n            transform-origin: 0 0;\n        `;s+=0===this.getDirection()&&this.shadow.progress>100||1===this.getDirection()&&this.shadow.progress<=100?"transform: translate3d(0, 0, 0);":"transform: translate3d(0, 0, 0) rotateY(180deg);",this.hardInnerShadow.style.cssText=s}drawHardOuterShadow(){const t=this.getRect();let e=(100-(this.shadow.progress>100?200-this.shadow.progress:this.shadow.progress))*(2.5*t.pageWidth)/100+20;e>t.pageWidth&&(e=t.pageWidth);let i=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+4).toString(10)};\n            width: ${e}px;\n            height: ${t.height}px;\n            background: linear-gradient(to left, rgba(0, 0, 0, ${this.shadow.opacity}) 5%, rgba(0, 0, 0, 0) 100%);\n            left: ${t.left+t.width/2}px;\n            transform-origin: 0 0;\n        `;i+=0===this.getDirection()&&this.shadow.progress>100||1===this.getDirection()&&this.shadow.progress<=100?"transform: translate3d(0, 0, 0) rotateY(180deg);":"transform: translate3d(0, 0, 0);",this.hardShadow.style.cssText=i}drawInnerShadow(){const t=this.getRect(),e=3*this.shadow.width/4,i=0===this.getDirection()?e:0,s=0===this.getDirection()?"to left":"to right",n=this.convertToGlobal(this.shadow.pos),r=this.shadow.angle+3*Math.PI/2,o=[this.pageRect.topLeft,this.pageRect.topRight,this.pageRect.bottomRight,this.pageRect.bottomLeft];let a="polygon( ";for(const t of o){let e=1===this.getDirection()?{x:-t.x+this.shadow.pos.x,y:t.y-this.shadow.pos.y}:{x:t.x-this.shadow.pos.x,y:t.y-this.shadow.pos.y};e=h.GetRotatedPoint(e,{x:i,y:100},r),a+=e.x+"px "+e.y+"px, "}a=a.slice(0,-2),a+=")";const g=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+10).toString(10)};\n            width: ${e}px;\n            height: ${2*t.height}px;\n            background: linear-gradient(${s},\n                rgba(0, 0, 0, ${this.shadow.opacity}) 5%,\n                rgba(0, 0, 0, 0.05) 15%,\n                rgba(0, 0, 0, ${this.shadow.opacity}) 35%,\n                rgba(0, 0, 0, 0) 100%);\n            transform-origin: ${i}px 100px;\n            transform: translate3d(${n.x-i}px, ${n.y-100}px, 0) rotate(${r}rad);\n            clip-path: ${a};\n            -webkit-clip-path: ${a};\n        `;this.innerShadow.style.cssText=g}drawOuterShadow(){const t=this.getRect(),e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y}),i=this.shadow.angle+3*Math.PI/2,s=1===this.getDirection()?this.shadow.width:0,n=0===this.getDirection()?"to right":"to left",r=[{x:0,y:0},{x:t.pageWidth,y:0},{x:t.pageWidth,y:t.height},{x:0,y:t.height}];let o="polygon( ";for(const t of r)if(null!==t){let e=1===this.getDirection()?{x:-t.x+this.shadow.pos.x,y:t.y-this.shadow.pos.y}:{x:t.x-this.shadow.pos.x,y:t.y-this.shadow.pos.y};e=h.GetRotatedPoint(e,{x:s,y:100},i),o+=e.x+"px "+e.y+"px, "}o=o.slice(0,-2),o+=")";const a=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+10).toString(10)};\n            width: ${this.shadow.width}px;\n            height: ${2*t.height}px;\n            background: linear-gradient(${n}, rgba(0, 0, 0, ${this.shadow.opacity}), rgba(0, 0, 0, 0));\n            transform-origin: ${s}px 100px;\n            transform: translate3d(${e.x-s}px, ${e.y-100}px, 0) rotate(${i}rad);\n            clip-path: ${o};\n            -webkit-clip-path: ${o};\n        `;this.outerShadow.style.cssText=a}drawLeftPage(){"portrait"!==this.orientation&&null!==this.leftPage&&(1===this.direction&&null!==this.flippingPage&&"hard"===this.flippingPage.getDrawingDensity()?(this.leftPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.leftPage.setHardDrawingAngle(180+this.flippingPage.getHardAngle()),this.leftPage.draw(this.flippingPage.getDrawingDensity())):this.leftPage.simpleDraw(0))}drawRightPage(){null!==this.rightPage&&(0===this.direction&&null!==this.flippingPage&&"hard"===this.flippingPage.getDrawingDensity()?(this.rightPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.rightPage.setHardDrawingAngle(180+this.flippingPage.getHardAngle()),this.rightPage.draw(this.flippingPage.getDrawingDensity())):this.rightPage.simpleDraw(1))}drawBottomPage(){if(null===this.bottomPage)return;const t=null!=this.flippingPage?this.flippingPage.getDrawingDensity():null;"portrait"===this.orientation&&1===this.direction||(this.bottomPage.getElement().style.zIndex=(this.getSettings().startZIndex+3).toString(10),this.bottomPage.draw(t))}drawFrame(){this.clear(),this.drawLeftPage(),this.drawRightPage(),this.drawBottomPage(),null!=this.flippingPage&&(this.flippingPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.flippingPage.draw()),null!=this.shadow&&null!==this.flippingPage&&("soft"===this.flippingPage.getDrawingDensity()?(this.drawOuterShadow(),this.drawInnerShadow()):(this.drawHardOuterShadow(),this.drawHardInnerShadow()))}clear(){for(const t of this.app.getPageCollection().getPages())t!==this.leftPage&&t!==this.rightPage&&t!==this.flippingPage&&t!==this.bottomPage&&(t.getElement().style.cssText="display: none"),t.getTemporaryCopy()!==this.flippingPage&&t.hideTemporaryCopy()}update(){super.update(),null!==this.rightPage&&this.rightPage.setOrientation(1),null!==this.leftPage&&this.leftPage.setOrientation(0)}}class x{constructor(){this._default={startPage:0,size:"fixed",width:0,height:0,minWidth:0,maxWidth:0,minHeight:0,maxHeight:0,drawShadow:!0,flippingTime:1e3,usePortrait:!0,startZIndex:0,autoSize:!0,maxShadowOpacity:1,showCover:!1,mobileScrollSupport:!0,swipeDistance:30,clickEventForward:!0,useMouseEvents:!0,showPageCorners:!0,disableFlipByClick:!1}}getSettings(t){const e=this._default;if(Object.assign(e,t),"stretch"!==e.size&&"fixed"!==e.size)throw new Error('Invalid size type. Available only "fixed" and "stretch" value');if(e.width<=0||e.height<=0)throw new Error("Invalid width or height");if(e.flippingTime<=0)throw new Error("Invalid flipping time");return"stretch"===e.size?(e.minWidth<=0&&(e.minWidth=100),e.maxWidth<e.minWidth&&(e.maxWidth=2e3),e.minHeight<=0&&(e.minHeight=100),e.maxHeight<e.minHeight&&(e.maxHeight=2e3)):(e.minWidth=e.width,e.maxWidth=e.width,e.minHeight=e.height,e.maxHeight=e.height),e}}!function(t,e){void 0===e&&(e={});var i=e.insertAt;if(t&&"undefined"!=typeof document){var s=document.head||document.getElementsByTagName("head")[0],n=document.createElement("style");n.type="text/css","top"===i&&s.firstChild?s.insertBefore(n,s.firstChild):s.appendChild(n),n.styleSheet?n.styleSheet.cssText=t:n.appendChild(document.createTextNode(t))}}(".stf__parent {\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  transform: translateZ(0);\n\n  -ms-touch-action: pan-y;\n  touch-action: pan-y;\n}\n\n.sft__wrapper {\n  position: relative;\n  width: 100%;\n  box-sizing: border-box;\n}\n\n.stf__parent canvas {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  left: 0;\n  top: 0;\n}\n\n.stf__block {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  perspective: 2000px;\n}\n\n.stf__item {\n  display: none;\n  position: absolute;\n  transform-style: preserve-3d;\n}\n\n.stf__outerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__innerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__hardShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__hardInnerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}");t.PageFlip=class extends class{constructor(){this.events=new Map}on(t,e){return this.events.has(t)?this.events.get(t).push(e):this.events.set(t,[e]),this}off(t){this.events.delete(t)}trigger(t,e,i=null){if(this.events.has(t))for(const s of this.events.get(t))s({data:i,object:e})}}{constructor(t,e){super(),this.isUserTouch=!1,this.isUserMove=!1,this.setting=null,this.pages=null,this.setting=(new x).getSettings(e),this.block=t}destroy(){this.ui.destroy(),this.block.remove()}update(){this.render.update(),this.pages.show()}loadFromImages(t){this.ui=new u(this.block,this,this.setting);const e=this.ui.getCanvas();this.render=new d(this,this.setting,e),this.flipController=new g(this.render,this),this.pages=new n(this,this.render,t),this.pages.load(),this.render.start(),this.pages.show(this.setting.startPage),setTimeout(()=>{this.ui.update(),this.trigger("init",this,{page:this.setting.startPage,mode:this.render.getOrientation()})},1)}loadFromHTML(t){this.ui=new c(this.block,this,this.setting,t),this.render=new w(this,this.setting,this.ui.getDistElement()),this.flipController=new g(this.render,this),this.pages=new o(this,this.render,this.ui.getDistElement(),t),this.pages.load(),this.render.start(),this.pages.show(this.setting.startPage),setTimeout(()=>{this.ui.update(),this.trigger("init",this,{page:this.setting.startPage,mode:this.render.getOrientation()})},1)}updateFromImages(t){const e=this.pages.getCurrentPageIndex();this.pages.destroy(),this.pages=new n(this,this.render,t),this.pages.load(),this.pages.show(e),this.trigger("update",this,{page:e,mode:this.render.getOrientation()})}updateFromHtml(t){const e=this.pages.getCurrentPageIndex();this.pages.destroy(),this.pages=new o(this,this.render,this.ui.getDistElement(),t),this.pages.load(),this.ui.updateItems(t),this.render.reload(),this.pages.show(e),this.trigger("update",this,{page:e,mode:this.render.getOrientation()})}clear(){this.pages.destroy(),this.ui.clear()}turnToPrevPage(){this.pages.showPrev()}turnToNextPage(){this.pages.showNext()}turnToPage(t){this.pages.show(t)}flipNext(t="top"){this.flipController.flipNext(t)}flipPrev(t="top"){this.flipController.flipPrev(t)}flip(t,e="top"){this.flipController.flipToPage(t,e)}updateState(t){this.trigger("changeState",this,t)}updatePageIndex(t){this.trigger("flip",this,t)}updateOrientation(t){this.ui.setOrientationStyle(t),this.update(),this.trigger("changeOrientation",this,t)}getPageCount(){return this.pages.getPageCount()}getCurrentPageIndex(){return this.pages.getCurrentPageIndex()}getPage(t){return this.pages.getPage(t)}getRender(){return this.render}getFlipController(){return this.flipController}getOrientation(){return this.render.getOrientation()}getBoundsRect(){return this.render.getRect()}getSettings(){return this.setting}getUI(){return this.ui}getState(){return this.flipController.getState()}getPageCollection(){return this.pages}startUserTouch(t){this.mousePosition=t,this.isUserTouch=!0,this.isUserMove=!1}userMove(t,e){this.isUserTouch||e||!this.setting.showPageCorners?this.isUserTouch&&h.GetDistanceBetweenTwoPoint(this.mousePosition,t)>5&&(this.isUserMove=!0,this.flipController.fold(t)):this.flipController.showCorner(t)}userStop(t,e=!1){this.isUserTouch&&(this.isUserTouch=!1,e||(this.isUserMove?this.flipController.stopMove():this.flipController.flip(t)))}},Object.defineProperty(t,"__esModule",{value:!0})}));
+</script>
 <script>
 (()=>{
 'use strict';
@@ -280,6 +319,8 @@ const fniHTML=k=>`<div class="fni"><b>${FN[k]}</b><span>${esc(D.fn[k])}</span></
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+/* 종이가 들리는 순간은 가볍게 시작하고 내려앉을 때 천천히 감속한다 */
+const pageEase=t=>{const a=(1-Math.cos(Math.PI*t))/2,b=1-Math.pow(1-t,2.4);return .42*a+.58*b};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 번호 매기기 ---------- */
@@ -291,12 +332,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 });});})();
 
 /* ---------- 상태 ---------- */
-let zm=1,panX=0,panY=0,spread=true,W=540,H=764,PADX=46,PADT=56,PADB=60,CW=448,CH=604,scale=1,N=22;
-let faces=[],protos=[],total=0,m=0,maxState=0,state=0,busy=null;
-const book=$('#book'),shifter=$('#shifter'),scaler=$('#scaler'),stage=$('#stage');
-const sL=$('#sL'),sR=$('#sR'),cL=$('#cL'),cR=$('#cR'),eL=$('#eL'),eR=$('#eR');
-const boardL=book.querySelector('.bl'),boardR=book.querySelector('.br');
-const castL=cL.firstElementChild,castR=cR.firstElementChild;
+let zm=1,spread=true,W=540,H=764,PADX=46,PADT=56,PADB=60,CW=448,CH=604;
+let faces=[],protos=[],total=0,cur=0,pf=null,items=[],rus=false;
+const stage=$('#stage'),holder=$('#holder');
 
 /* ---------- 블록 HTML ---------- */
 function niceStep(max){const raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw)));for(const f of[1,2,2.5,5,10]){if(f*mag>=raw)return f*mag}return 10*mag}
@@ -447,147 +485,67 @@ function buildFaces(pages){
   });
 }
 
-/* ---------- 레이아웃 ---------- */
-let fitScale=1;
-function applyPan(){const bw=(spread?2*W:W)*scale,bh=H*scale,aw=innerWidth,ah=innerHeight-102;const mx=Math.max(0,(bw-aw)/2+40),my=Math.max(0,(bh-ah)/2+40);panX=clamp(panX,-mx,mx);panY=clamp(panY,-my,my);scaler.style.transform=`translate(${panX}px,${panY}px) scale(${scale})`;const z=$('#bZr');if(z)z.textContent=Math.round(zm*100)+'%'}
-function setZoom(z){const S=[.6,.7,.8,.9,1,1.15,1.3,1.5,1.75,2];zm=z;if(zm<=1){panX=0;panY=0}layout()}
-function stepZoom(d){const S=[.6,.7,.8,.9,1,1.15,1.3,1.5,1.75,2];let i=S.findIndex(x=>x>=zm-.001);if(i<0)i=S.length-1;i=clamp(i+d,0,S.length-1);setZoom(S[i])}
+/* ---------- 레이아웃 · 책 넘김(StPageFlip) ---------- */
+let hq='';
+function hl(root){
+  if(!hq)return;const q=hq.toLowerCase();
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.run,.folio,mark')||!n.nodeValue.toLowerCase().includes(q)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const t=n.nodeValue,lo=t.toLowerCase(),fr=document.createDocumentFragment();let i=0,k;
+    while((k=lo.indexOf(q,i))>=0){if(k>i)fr.append(t.slice(i,k));const m=document.createElement('mark');m.className='hit';m.textContent=t.slice(k,k+q.length);fr.append(m);i=k+q.length}
+    if(i<t.length)fr.append(t.slice(i));n.replaceWith(fr)});
+}
+const clone=i=>{const c=protos[i].cloneNode(true);hl(c);return c};
+const faceOf=s=>s;
 function layout(){
-  const aw=innerWidth-20,ah=innerHeight-44-58-14;
   spread=innerWidth>=900&&innerHeight>=500;
-  if(spread){W=540;H=764;PADX=46;PADT=56;PADB=60;scale=Math.min(aw/(2*W+60),ah/(H+22),1.3);N=34}
-  else{W=420;H=594;PADX=30;PADT=52;PADB=54;scale=Math.min(aw/W,ah/H);N=22}
+  if(spread){W=540;H=764;PADX=46;PADT=56;PADB=60}else{W=420;H=594;PADX=30;PADT=52;PADB=54}
   CW=W-2*PADX;CH=H-PADT-PADB;
   const r=document.documentElement.style;
   r.setProperty('--W',W+'px');r.setProperty('--H',H+'px');r.setProperty('--padx',PADX+'px');r.setProperty('--padt',PADT+'px');r.setProperty('--padb',PADB+'px');
-  const bw=spread?2*W:W;
-  book.style.width=bw+'px';book.style.height=H+'px';book.style.left=(-bw/2)+'px';book.style.top=(-H/2)+'px';
-  book.style.perspectiveOrigin=spread?'50% 50%':'0% 50%';
-  fitScale=scale;scale=fitScale*zm;applyPan();
-  if(spread){sL.style.left='0px';sR.style.left=W+'px';cL.style.left='0px';cR.style.left=W+'px';sL.style.display=cL.style.display='block';boardL.style.display=boardR.style.display=eL.style.display=eR.style.display='block'}
-  else{sR.style.left='0px';cR.style.left='0px';sL.style.display=cL.style.display='none';boardL.style.display=boardR.style.display=eL.style.display=eR.style.display='none'}
+  const sr=stage.getBoundingClientRect();
+  let pw=Math.min((sr.width-28)/(spread?2:1),(sr.height-20)*W/H);
+  pw=Math.max(150,pw)*zm;
+  return {pw:Math.floor(pw),ph:Math.floor(pw*H/W)};
 }
-function rebuild(keepFace){
-  layout();
-  const pages=paginate();
-  faces=buildFaces(pages);protos=faces;total=faces.length;
-  m=spread?total/2:total-1;maxState=m;
-  if(keepFace!=null){state=faceToState(clamp(keepFace,0,total-1))}
-  state=clamp(state,0,maxState);
-  paintStatic();ui();
+function mkItem(i){
+  const it=document.createElement('div');it.className='stfp';
+  const sc=document.createElement('div');sc.className='sc';sc.style.width=W+'px';sc.style.height=H+'px';
+  sc.appendChild(clone(i));it.appendChild(sc);
+  if(i===0||i===total-1)it.dataset.density='hard';
+  return it;
 }
-const faceToState=f=>spread?Math.ceil(f/2):f;
-const faceOf=s=>spread?2*s:s;
-const clone=i=>i==null?null:protos[i].cloneNode(true);
-function setSlot(slot,i){slot.replaceChildren();const c=clone(i);if(c)slot.appendChild(c)}
-function paintStatic(){
-  if(spread){setSlot(sL,state>0?2*state-1:null);setSlot(sR,state<m?2*state:null)}
-  else setSlot(sR,state);
-  visual(state,state,0);
-}
-function shiftOf(s){return s===0?-W/2:(s===m?W/2:0)}
-function visual(sf,st,prog){
-  if(!spread)return;
-  const e=ease(clamp((prog-.2)/.6,0,1));
-  const lv=lerp(+(sf>0),+(st>0),e),rv=lerp(+(sf<m),+(st<m),e);
-  boardL.style.opacity=lv;boardR.style.opacity=rv;
-  shifter.style.transform=`translateX(${lerp(shiftOf(sf),shiftOf(st),ease(prog))}px)`;
-  const se=sf+(st-sf)*prog;
-  const tl=lv*(1.5+se/m*11),tr=rv*(1.5+(m-se)/m*11);
-  eL.style.width=tl+'px';eL.style.left=(W-tl)+'px';eL.style.opacity=lv;
-  eR.style.width=tr+'px';eR.style.left=(W*2)+'px';eR.style.opacity=rv;
-  eL.style.left=(-tl)+'px';
-}
-
-/* ---------- 종이 휨: 조각마다 조금씩 더 회전시킨다 ---------- */
-function buildLeaf(frontI,backI){
-  const w=W/N,leaf=document.createElement('div');leaf.className='leaf';leaf.style.left=(spread?W:0)+'px';
-  let parent=leaf;const segs=[];
-  for(let i=0;i<N;i++){
-    const seg=document.createElement('div');seg.className='seg';
-    seg.style.left=(i===0?0:w)+'px';seg.style.width=(w+(i<N-1?1.6:0))+'px';
-    const f=document.createElement('div');f.className='face front';
-    const fc=clone(frontI);fc.style.left=(-i*w)+'px';f.appendChild(fc);
-    const fs=document.createElement('div');fs.className='sh';const fh=document.createElement('div');fh.className='hl';f.appendChild(fs);f.appendChild(fh);
-    const bk=document.createElement('div');bk.className='face back';
-    if(backI!=null){const bc=clone(backI);bc.style.left=(-(W-(i+1)*w))+'px';bk.appendChild(bc)}
-    else{const bc=document.createElement('div');bc.className='page R';bc.style.left=(-(W-(i+1)*w))+'px';bc.style.background=''; bk.appendChild(bc)}
-    const bs=document.createElement('div');bs.className='sh';const bh=document.createElement('div');bh.className='hl';bk.appendChild(bs);bk.appendChild(bh);
-    seg.appendChild(f);seg.appendChild(bk);parent.appendChild(seg);parent=seg;
-    segs.push({el:seg,fs,bs,fh,bh});
-  }
-  book.appendChild(leaf);
-  return {el:leaf,segs};
-}
-function applyQ(L,q){
-  const w=W/N,beta=.72;let prev=0,xt=0;
-  const FA=[],BA=[];
-  for(let i=0;i<N;i++){
-    const u=(i+.5)/N;let t=clamp(q*(1+beta)-beta*(1-u),0,1);
-    const phi=-180*t,d=phi-prev;prev=phi;
-    const s=L.segs[i];s.el.style.transform=`rotateY(${d.toFixed(3)}deg)`;
-    const rad=phi*Math.PI/180;xt+=w*Math.cos(rad);
-    const sn=Math.abs(Math.sin(rad));
-    FA.push(.3*Math.pow(sn,1.4));BA.push(.28*Math.pow(sn,1.1));
-  }
-  /* 그림자는 조각 안에서 이웃 조각과 이어지는 그라데이션으로 칠해 줄무늬가 보이지 않게 한다 */
-  for(let i=0;i<N;i++){
-    const s=L.segs[i],p=Math.max(0,i-1),n=Math.min(N-1,i+1);
-    const f0=(FA[p]+FA[i])/2,f1=(FA[i]+FA[n])/2,b0=(BA[p]+BA[i])/2,b1=(BA[i]+BA[n])/2;
-    s.fs.style.background=`linear-gradient(90deg,rgba(10,18,32,${f0.toFixed(3)}),rgba(10,18,32,${f1.toFixed(3)}))`;s.fs.style.opacity=1;
-    s.bs.style.background=`linear-gradient(90deg,rgba(10,18,32,${b1.toFixed(3)}),rgba(10,18,32,${b0.toFixed(3)}))`;s.bs.style.opacity=1;
-  }
-  const amp=Math.sin(Math.PI*q);
-  if(xt>=0){castR.style.left=xt+'px';castR.style.opacity=(.9*amp).toFixed(3);castL.style.opacity=0}
-  else if(spread){castL.style.left=(W+xt-150)+'px';castL.style.opacity=(.9*amp).toFixed(3);castR.style.opacity=0}
-  else{castR.style.opacity=0;castL.style.opacity=0}
-}
-
-/* ---------- 넘기기 ---------- */
-function begin(target){
-  if(busy||target===state||target<0||target>maxState)return null;
-  const dir=target>state?1:-1,s=state,t=target;let front,back=null;
-  if(spread){
-    if(dir>0){front=2*s;back=2*t-1;setSlot(sR,t<m?2*t:null)}
-    else{front=2*t;back=2*s-1;setSlot(sL,t>0?2*t-1:null)}
-  }else{
-    if(dir>0){front=s;setSlot(sR,t)}else{front=t;setSlot(sR,s)}
-  }
-  const leaf=buildLeaf(front,back);
-  busy={dir,s,t,leaf,p:0};setP(busy,0);
-  return busy;
-}
-function setP(fl,p){
-  fl.p=p;const q=fl.dir>0?p:1-p;
-  applyQ(fl.leaf,q);visual(fl.s,fl.t,p);
-  castL.style.opacity=castL.style.opacity;
-}
-function end(fl,commit){
-  fl.leaf.el.remove();castL.style.opacity=0;castR.style.opacity=0;
-  if(commit){state=fl.t;land()}
-  busy=null;paintStatic();ui();
-}
-function animate(fl,from,to,ms){
-  return new Promise(res=>{
-    const t0=performance.now();
-    const step=now=>{
-      const k=clamp((now-t0)/ms,0,1);
-      setP(fl,lerp(from,to,ease(k)));
-      if(k<1)requestAnimationFrame(step);else res();
-    };
-    requestAnimationFrame(step);
+function repaintHL(){items.forEach((it,i)=>{const sc=it.querySelector('.sc');sc.replaceChildren(clone(i))})}
+function mount(keepFace){
+  const {pw,ph}=layout();
+  if(pf){try{pf.destroy()}catch(e){}pf=null}
+  holder.replaceChildren();
+  const pages=paginate();faces=buildFaces(pages);protos=faces;total=faces.length;
+  cur=clamp(keepFace==null?cur:keepFace,0,total-1);
+  holder.style.width=(spread?2*pw:pw)+'px';holder.style.height=ph+'px';
+  const host=document.createElement('div');host.id='book';holder.appendChild(host);
+  items=faces.map((f,i)=>mkItem(i));
+  const k=pw/W;items.forEach(it=>it.firstChild.style.transform='scale('+k+')');
+  pf=new St.PageFlip(host,{width:W,height:H,size:'stretch',minWidth:pw-1,maxWidth:5000,minHeight:50,maxHeight:8000,
+    showCover:true,usePortrait:true,drawShadow:true,maxShadowOpacity:.55,flippingTime:1100,mobileScrollSupport:false,
+    showPageCorners:true,disableFlipByClick:true,clickEventForward:true,useMouseEvents:true,swipeDistance:25,startPage:cur,autoSize:true});
+  pf.loadFromHTML(items);
+  pf.on('flip',e=>{cur=e.data;ui()});
+  pf.on('changeState',e=>{
+    if(e.data==='flipping'||e.data==='user_fold'){if(!rus){rus=true;rustle()}}
+    else if(e.data==='read'){if(rus){rus=false;land()}}
   });
+  ui();
 }
-async function goTo(target){
-  target=clamp(target,0,maxState);
-  if(busy||target===state)return;
-  if(reduce){state=target;paintStatic();ui();return}
-  const fl=begin(target);if(!fl)return;
-  rustle();
-  await animate(fl,0,1,Math.abs(target-state)>1?1150:950);
-  end(fl,true);
+function rebuild(keepFace){mount(keepFace)}
+function setZoom(z){zm=z;$('#bZr').textContent=Math.round(zm*100)+'%';mount(cur)}
+function stepZoom(d){const S=[.6,.7,.8,.9,1,1.15,1.3,1.5,1.75,2];let i=S.findIndex(x=>x>=zm-.001);if(i<0)i=S.length-1;i=clamp(i+d,0,S.length-1);setZoom(S[i])}
+function goFace(f){
+  if(!pf)return;f=clamp(f,0,total-1);let idx=f;
+  if(spread&&f>0&&f<total-1)idx=f%2?f:f-1;
+  if(idx===cur)return;
+  try{pf.flip(idx,'bottom')}catch(e){pf.turnToPage(idx);cur=idx;ui()}
 }
-const goFace=f=>goTo(faceToState(clamp(f,0,total-1)));
 
 /* ---------- 소리 ---------- */
 let audioOn=true,ac=null;
@@ -618,89 +576,139 @@ function land(){
   }catch(e){}
 }
 
+/* ---------- 배경음: 집중용 앰비언트(파일 없이 합성) ---------- */
+const bgm=(()=>{
+  const CH=[[57,60,64,67],[53,57,60,64],[48,55,59,64],[55,59,62,64]],LEN=8;
+  let c=null,mg=null,on=false,vol=.35,timer=null,nextT=0,ci=0;
+  const hz=n=>440*Math.pow(2,(n-69)/12);
+  function chain(){
+    c=getAc();mg=c.createGain();mg.gain.value=0;
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;
+    const dl=c.createDelay(1.5);dl.delayTime.value=.47;const fb=c.createGain();fb.gain.value=.38;const dlp=c.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=1200;
+    const wet=c.createGain();wet.gain.value=.5;
+    lp.connect(mg);lp.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(wet);wet.connect(mg);mg.connect(c.destination);
+    c._bgIn=lp;
+  }
+  function pad(t0,n,dur){
+    [['sine',-4],['triangle',5]].forEach(([ty,dt],k)=>{
+      const o=c.createOscillator(),g=c.createGain(),lf=c.createOscillator(),lg=c.createGain();
+      o.type=ty;o.frequency.value=hz(n);o.detune.value=dt;
+      lf.frequency.value=.12+Math.random()*.1;lg.gain.value=k?2.5:1.5;lf.connect(lg);lg.connect(o.detune);
+      const pk=k?.022:.04;
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(pk,t0+3);g.gain.setValueAtTime(pk,t0+dur-1);g.gain.linearRampToValueAtTime(0,t0+dur+3.5);
+      o.connect(g);g.connect(c._bgIn);o.start(t0);lf.start(t0);o.stop(t0+dur+3.6);lf.stop(t0+dur+3.6);
+    });
+  }
+  function bell(t0,n){
+    const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=hz(n+12);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.05,t0+.03);g.gain.exponentialRampToValueAtTime(.0008,t0+3.2);
+    o.connect(g);g.connect(c._bgIn);o.start(t0);o.stop(t0+3.3);
+  }
+  function chord(t0){
+    const ch=CH[ci++%CH.length];
+    pad(t0,ch[0]-12,LEN);ch.forEach(n=>pad(t0,n,LEN));
+    [1.5,4.5,6.2].forEach(d=>{if(Math.random()<.8)bell(t0+d,ch[Math.floor(Math.random()*ch.length)])});
+  }
+  function tick(){while(nextT<c.currentTime+2.5){chord(nextT);nextT+=LEN}}
+  function setVol(v){vol=clamp(v,0,1);if(mg&&on)mg.gain.setTargetAtTime(vol*vol*.9,c.currentTime,.15)}
+  function start(){
+    if(on)return;try{if(!c||!mg)chain();c=getAc();on=true;nextT=c.currentTime+.1;tick();timer=setInterval(tick,1000);
+      mg.gain.cancelScheduledValues(c.currentTime);mg.gain.setTargetAtTime(vol*vol*.9,c.currentTime,.8)}catch(e){on=false}
+  }
+  function stop(){
+    if(!on)return;on=false;clearInterval(timer);try{mg.gain.cancelScheduledValues(c.currentTime);mg.gain.setTargetAtTime(0,c.currentTime,.4)}catch(e){}
+  }
+  return {start,stop,setVol,get on(){return on}};
+})();
+function bgUi(){const b=$('#bBgm');b.textContent=bgm.on?'배경음 켜짐':'배경음 꺼짐';b.setAttribute('aria-pressed',String(bgm.on))}
+$('#bBgm').onclick=()=>{bgm.on?bgm.stop():bgm.start();bgUi()};
+$('#bVol').addEventListener('input',e=>bgm.setVol(+e.target.value/100));
+$('#bVol').addEventListener('keydown',e=>e.stopPropagation());
+document.addEventListener('visibilitychange',()=>{if(ac){document.hidden?ac.suspend():(bgm.on||audioOn)&&ac.resume()}});
+
 /* ---------- 화면 표시 ---------- */
 function ui(){
-  const lf=spread?(state>0?2*state:0):0;
   let label;
-  if(spread){label=state===0?'표지':state===m?'뒤표지':`${2*state}–${2*state+1} / ${total}`}
-  else label=state===0?'표지':state===maxState?'뒤표지':`${state+1} / ${total}`;
+  if(spread){label=cur===0?'표지':cur>=total-1?'뒤표지':`${cur+1}–${cur+2} / ${total}`}
+  else label=cur===0?'표지':cur===total-1?'뒤표지':`${cur+1} / ${total}`;
   $('#pn').textContent=label;
-  $('#bPrev').disabled=state===0;$('#bNext').disabled=state===maxState;
-  $('#prog').style.width=(maxState?state/maxState*100:0)+'%';
-  try{history.replaceState(null,'','#p'+(faceOf(state)+1))}catch(e){}
+  $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur>=total-1;
+  $('#prog').style.width=(total>1?cur/(total-1)*100:0)+'%';
+  try{history.replaceState(null,'','#p'+(cur+1))}catch(e){}
 }
 $('#bt').innerHTML=esc(D.cover.short)+'<small>'+esc(D.cover.author)+'</small>';
 document.title=D.cover.short;
 
+/* ---------- 검색 ---------- */
+const sp=$('#sp'),sq=$('#sq'),sr=$('#sr'),sc=$('#sc');let idx=null,hits=[],hi=-1;
+function buildIdx(){
+  idx=protos.map((p,i)=>{const c=p.cloneNode(true);c.querySelectorAll('.run,.folio').forEach(e=>e.remove());c.querySelectorAll('div,p,li,td,th,tr,h1,h2,h3,h4,figcaption').forEach(e=>e.append(' '));
+    return {i,t:c.textContent.replace(/\s+/g,' ').trim(),h:(p.querySelector('.run span')||{}).textContent||''}});
+}
+function doSearch(){
+  const q=sq.value.trim();sr.replaceChildren();hits=[];hi=-1;
+  if(!q){hq='';sc.textContent='검색어를 입력하세요';repaintHL();return}
+  if(!idx||idx.length!==protos.length)buildIdx();
+  const lq=q.toLowerCase();
+  idx.forEach(o=>{const lo=o.t.toLowerCase();let k=lo.indexOf(lq),n=0,first=-1;while(k>=0){if(first<0)first=k;n++;k=lo.indexOf(lq,k+lq.length)}
+    if(n)hits.push({i:o.i,n,snip:(first>20?'…':'')+o.t.slice(Math.max(0,first-20),first+q.length+44)+'…',h:o.h})});
+  const tot=hits.reduce((a,b)=>a+b.n,0);
+  sc.textContent=hits.length?`${hits.length}개 쪽에서 ${tot}건`:'일치하는 내용이 없습니다';
+  hits.forEach((h,j)=>{const li=document.createElement('li');
+    const pg=document.createElement('b');pg.className='pg';pg.textContent=(h.i+1)+'쪽';
+    li.append(pg,document.createTextNode(' '+h.snip));
+    const sm=document.createElement('small');sm.textContent=h.h+(h.n>1?` · ${h.n}건`:'');li.append(sm);
+    li.onclick=()=>pick(j);sr.append(li)});
+  hq=q;repaintHL();
+}
+function pick(j){
+  if(!hits.length)return;hi=(j+hits.length)%hits.length;
+  [...sr.children].forEach((e,k)=>e.classList.toggle('cur',k===hi));
+  const el=sr.children[hi];if(el)el.scrollIntoView({block:'nearest'});
+  goFace(hits[hi].i);
+}
+function openSearch(){sp.classList.add('on');sq.focus();sq.select()}
+function closeSearch(){sp.classList.remove('on');sq.blur();if(hq){hq='';repaintHL()}}
+$('#bSch').onclick=()=>sp.classList.contains('on')?closeSearch():openSearch();
+$('#sx').onclick=closeSearch;
+let st_=null;sq.addEventListener('input',()=>{clearTimeout(st_);st_=setTimeout(doSearch,160)});
+sq.addEventListener('keydown',e=>{e.stopPropagation();
+  if(e.key==='Enter'){clearTimeout(st_);if(hq!==sq.value.trim())doSearch();pick(e.shiftKey?hi-1:hi+1)}
+  else if(e.key==='Escape')closeSearch();
+});
+
 /* ---------- 입력 ---------- */
-$('#bPrev').onclick=()=>goTo(state-1);
-$('#bNext').onclick=()=>goTo(state+1);
-$('#bToc').onclick=()=>goFace(1);
-$('#bSnd').onclick=()=>{audioOn=!audioOn;$('#bSnd').textContent=audioOn?'소리 켬':'소리 끔';$('#bSnd').setAttribute('aria-pressed',String(audioOn));if(audioOn)rustle()};
+$('#bPrev').onclick=()=>{if(pf&&cur>0)pf.flipPrev('bottom')};
+$('#bNext').onclick=()=>{if(pf&&cur<total-1)pf.flipNext('bottom')};
+$('#bToc').onclick=()=>{const i=faces.findIndex(f=>f.classList.contains('toc'));goFace(i<0?1:i)};
+$('#bSnd').onclick=()=>{audioOn=!audioOn;$('#bSnd').textContent=audioOn?'효과음 켬':'효과음 끔';$('#bSnd').setAttribute('aria-pressed',String(audioOn));if(audioOn)rustle()};
 $('#bFs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){document.body.classList.toggle('fs')}};
 document.addEventListener('fullscreenchange',()=>{$('#bFs').textContent=document.fullscreenElement?'전체화면 해제':'전체화면'});
 addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')goTo(state+1);
-  else if(e.key==='ArrowLeft'||e.key==='PageUp')goTo(state-1);
-  else if(e.key==='Home')goTo(0);else if(e.key==='End')goTo(maxState);
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();openSearch();return}
+  if(e.key==='/'){e.preventDefault();openSearch();return}
+  if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey){bgm.on?bgm.stop():bgm.start();bgUi();return}
+  if(e.key==='Escape'&&sp.classList.contains('on')){closeSearch();return}
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();if(pf&&cur<total-1)pf.flipNext('bottom')}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){if(pf&&cur>0)pf.flipPrev('bottom')}
+  else if(e.key==='Home')goFace(0);else if(e.key==='End')goFace(total-1);
 });
 stage.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){goFace(+g.dataset.go)}
 });
-let drag=null;
-stage.addEventListener('pointerdown',e=>{
-  if(busy||e.button>0)return;
-  const r=book.getBoundingClientRect();
-  drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,rx:(e.clientX-r.left)/r.width,active:false,fl:null,t0:performance.now(),last:e.clientX,lt:performance.now(),moved:false,onLink:!!e.target.closest('[data-go]')};
-});
-stage.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
-  const dx=e.clientX-drag.x0;
-  if(Math.abs(dx)>6)drag.moved=true;
-  if(!drag.active){
-    if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(e.clientY-drag.y0)*1.2)return;
-    const dir=dx<0?1:-1;
-    if(spread&&((dir>0&&drag.rx<.5)||(dir<0&&drag.rx>=.5))){drag=null;return}
-    const fl=begin(state+dir);if(!fl){drag=null;return}
-    drag.active=true;drag.fl=fl;drag.x0=e.clientX;drag.dir=dir;
-    drag.dist=(spread?2*W:W*1.15)*scale*.85;
-    try{stage.setPointerCapture(e.pointerId)}catch(_){}
-    rustle();
-  }
-  const p=clamp((drag.dir>0?drag.x0-e.clientX:e.clientX-drag.x0)/drag.dist,0,1);
-  drag.v=(e.clientX-drag.last)/Math.max(1,performance.now()-drag.lt);drag.last=e.clientX;drag.lt=performance.now();
-  setP(drag.fl,p);
-});
-async function release(e){
-  if(!drag||e.pointerId!==drag.id)return;
-  const d=drag;drag=null;
-  if(!d.active){
-    if(!d.moved&&!d.onLink){
-      const zone=spread?.18:.32;
-      if(d.rx>1-zone)goTo(state+1);else if(d.rx<zone)goTo(state-1);
-    }
-    return;
-  }
-  const fl=d.fl,fwd=(d.dir>0?-d.v:d.v)>.5;
-  const ok=fl.p>.35||(fwd&&fl.p>.06);
-  await animate(fl,fl.p,ok?1:0,Math.max(260,(ok?1-fl.p:fl.p)*800));
-  end(fl,ok);
-}
-stage.addEventListener('pointerup',release);
-stage.addEventListener('pointercancel',release);
-
 let rt=null;
 $('#bZo').onclick=()=>stepZoom(-1);$('#bZi').onclick=()=>stepZoom(1);$('#bZr').onclick=()=>setZoom(1);
-stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();stepZoom(e.deltaY<0?1:-1);return}if(scale>fitScale*1.001||zm>1){e.preventDefault();panX-=e.deltaX;panY-=e.deltaY;applyPan()}},{passive:false});
-addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(busy)return;const f=faceOf(state);rebuild(f)},200)});
+stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();stepZoom(e.deltaY<0?1:-1)}},{passive:false});
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>mount(cur),250)});
 
 /* ---------- 시작 ---------- */
 async function init(){
   try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))])}catch(e){}
   try{await Promise.race([Promise.all([document.fonts.load('400 13px "Noto Serif KR"'),document.fonts.load('700 13px "Noto Serif KR"'),document.fonts.load('400 13px "Noto Sans KR"'),document.fonts.load('700 13px "Noto Sans KR"')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   const mm=/^#p(\d+)$/.exec(location.hash);
-  rebuild(null);
-  if(mm){state=faceToState(clamp(+mm[1]-1,0,total-1));paintStatic();ui()}
+  cur=0;if(mm)cur=Math.max(0,+mm[1]-1);
+  mount(cur);
+  if(cur>0&&cur<total-1&&spread&&cur%2===0){cur--;mount(cur)}
   $('#load').style.opacity=0;
   /*TEST*/
 }
