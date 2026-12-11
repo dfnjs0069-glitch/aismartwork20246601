@@ -197,7 +197,7 @@ html,body{height:100%!important;overflow:hidden!important}
       <div id="oA">
         <div class="mk" style="left:64px;top:70px;font-size:40px;font-weight:700;color:var(--mute)"><span id="a1">멤버십의 성패는</span></div>
         <div class="mk" style="left:60px;top:132px;font-size:88px;font-weight:900;letter-spacing:-.045em"><span id="a2">가입자 수가 아니라</span></div>
-        <div class="mk" style="left:60px;top:240px;font-size:88px;font-weight:900;letter-spacing:-.045em;color:var(--acc)"><span id="a3">얼마나 오래 남느냐.</span></div>
+        <div class="mk" style="left:60px;top:240px;font-size:88px;font-weight:900;letter-spacing:-.045em;color:var(--acc)"><span id="a3">얼마나 오래 남는가</span></div>
         <div id="a4" style="left:64px;top:372px;width:1152px;height:1px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)"></div>
       </div>
       <div id="oB">
@@ -572,7 +572,7 @@ function render(){const s=scAt(t),u=Math.max(0,t-ST[s]),G=.32,ex=s>0&&u<G,ru=s>0
   if(s!==lastSc){lastSc=s;{const c=$('#sub'),tx=SUM[s];c.classList.add('sw');setTimeout(()=>{c.querySelector('.tx').textContent=tx;c.classList.remove('sw')},180)}}$('#pf').style.width=(t/TOTAL*100)+'%';$('#hp').style.width=(clamp(u/LEN[s],0,1)*1280)+'px';$('#tm').textContent=fmtT(t)+' / '+fmtT(TOTAL,1);
   $$('.sg').forEach((b,i)=>{b.classList.toggle('sel',i===s&&(playing||t>0));b.querySelector('.f').style.width=(i<s?100:i===s?clamp(u/LEN[s],0,1)*100:0)+'%'});return [s,u]}
 
-let mv=.4;const SUM=['멤버십은 가입자 수보다 "얼마나 오래 남느냐"가 중요하다','회원 열 명 중 한 명(11.5%)이 떠난다','마지막 주문 후 30일이 지나면 이탈률이 33.9%까지 오른다','불만 4건 이상이 이탈 신호, 첫 서비스 이용은 이탈을 줄인다','이탈률 높은 집단과 이탈자 많은 집단은 서로 다르다','위험 점수 상위 20%에 이탈자의 47.3%가 몰려 있다','쿠폰은 이탈 위험과 상관없이 지급되고 있다','읍면 서비스 확대 · 연령별 온보딩 · 일시정지로 대응한다','14일 알림 → 30일 위험 지정 → 불만 4건 응대부터 시작한다','8,000명 원본 데이터로 신호를 찾고, 연관과 인과는 구분했다','쿠폰은 마지막 카드, 효과가 확인된 곳에만 쓴다','이탈은 떠나기 전에 막을 수 있고, 쿠폰은 마지막 카드','경청해 주셔서 감사합니다'];const BG={ctx:null,m:null,on:false,tm:0,i:0,next:0};
+let mv=.4;const SUM=['멤버십은 가입자 수보다 "얼마나 오래 남느냐"가 중요합니다','회원 열 명 중 한 명(11.5%)이 떠납니다','마지막 주문 후 30일이 지나면 이탈률이 33.9%까지 오릅니다','불만 4건 이상이 이탈 신호, 첫 서비스 이용은 이탈을 줄입니다','이탈률 높은 집단과 이탈자 많은 집단은 서로 다릅니다','위험 점수 상위 20%에 이탈자의 47.3%가 몰려 있습니다','쿠폰은 이탈 위험과 상관없이 지급되고 있습니다','읍면 서비스 확대 · 연령별 온보딩 · 일시정지로 대응합니다','14일 알림 → 30일 위험 지정 → 불만 4건 응대부터 시작합니다','8,000명 원본 데이터로 신호를 찾고, 연관과 인과는 구분했습니다','쿠폰은 마지막 카드, 효과가 확인된 곳에만 씁니다','이탈은 떠나기 전에 막을 수 있고, 쿠폰은 마지막 카드입니다','경청해 주셔서 감사합니다'];const BG={ctx:null,m:null,on:false,tm:0,i:0,next:0};
 const CH=[[130.81,[261.63,329.63,392,523.25]],[98,[246.94,293.66,392,493.88]],[110,[220,261.63,329.63,440]],[87.31,[220,261.63,349.23,440]]];
 let nz=null;function bgNoise(c){if(nz)return nz;const n=c.sampleRate*.4,bf=c.createBuffer(1,n,c.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return nz=bf}
 function bgPluck(c,t0,f,v){[['triangle',1],['sine',2]].forEach(([ty,m])=>{const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type=ty;o.frequency.value=f*(m===2?1:1);lp.type='lowpass';lp.frequency.value=2400;

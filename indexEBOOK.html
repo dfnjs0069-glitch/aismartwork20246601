@@ -33,7 +33,7 @@ button{font:inherit;color:inherit}
 #stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
 #scaler{position:absolute;left:50%;top:50%;width:0;height:0}
 #shifter{position:absolute;left:0;top:0;width:0;height:0}
-#book{position:absolute;perspective:1900px;transform-style:flat}
+#book{position:absolute;perspective:9000px;transform-style:flat}
 .board{position:absolute;top:-9px;height:calc(var(--H) + 18px);background:linear-gradient(160deg,#6e1a2c,#3a0b16);box-shadow:0 22px 44px rgba(58,11,22,.38),inset 0 0 0 1px rgba(255,255,255,.12);border-radius:6px;opacity:0}
 .board.bl{left:-9px;width:calc(var(--W) + 9px);border-radius:7px 0 0 7px}
 .board.br{left:var(--W);width:calc(var(--W) + 9px);border-radius:0 7px 7px 0}
@@ -249,7 +249,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' he
 #holder{position:relative;margin:auto;flex:none}
 .stf__parent{position:relative;display:block;box-sizing:border-box;transform:translateZ(0);-ms-touch-action:pan-y;touch-action:pan-y}
 .stf__wrapper{position:relative;width:100%;box-sizing:border-box}
-.stf__block{position:absolute;width:100%;height:100%;box-sizing:border-box;perspective:2400px}
+#book .stf__block{position:absolute;width:100%;height:100%;box-sizing:border-box;perspective:14000px!important}
 .stf__item{display:none;position:absolute;transform-style:preserve-3d}
 .stf__outerShadow,.stf__innerShadow,.stf__hardShadow,.stf__hardInnerShadow{position:absolute;left:0;top:0}
 .stfp{background:#fbfcfe;overflow:hidden}
